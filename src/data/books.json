@@ -1,0 +1,29 @@
+{
+	"$schema": "./books.schema.json",
+	"books": [
+		{
+			"id": "the-long-way-to-a-small-angry-planet",
+			"title": "The Long Way to a Small, Angry Planet",
+			"authors": ["Becky Chambers"],
+			"status": "finished",
+			"rating": 4.5,
+			"reads": [{ "started": "2024-03-02", "finished": "2024-03-18" }],
+			"review": "Found family in space. Purred the whole time.",
+			"moods": ["cozy", "hopeful"],
+			"tags": ["found-family", "space-opera"],
+			"format": "print",
+			"favorite": true,
+			"isbn": "9780062444134",
+			"pages": 464,
+			"series": { "name": "Wayfarers", "number": 1 },
+			"dateAdded": "2024-02-28"
+		},
+		{
+			"id": "placeholder-want-to-read",
+			"title": "Placeholder Want-to-Read",
+			"authors": ["Placeholder Author"],
+			"status": "want-to-read",
+			"dateAdded": "2026-07-08"
+		}
+	]
+}
