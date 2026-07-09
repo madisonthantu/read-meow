@@ -1,0 +1,71 @@
+---
+import type { Book } from "../schemas/book";
+import BookCard from "./BookCard.astro";
+
+interface Props {
+	title: string;
+	books: Book[];
+	emptyMessage?: string;
+}
+
+const { title, books, emptyMessage } = Astro.props;
+// Empty shelves hide themselves — unless an emptyMessage is provided.
+const render = books.length > 0 || Boolean(emptyMessage);
+---
+
+{
+	render && (
+		<section class="shelf">
+			<div class="shelf__head">
+				<h2 class="shelf__title">{title}</h2>
+				<span class="shelf__count mono">{books.length}</span>
+			</div>
+			{books.length > 0 ? (
+				<div class="shelf__grid">
+					{books.map((book) => (
+						<BookCard book={book} />
+					))}
+				</div>
+			) : (
+				<p class="shelf__empty mono">{emptyMessage}</p>
+			)}
+		</section>
+	)
+}
+
+<style>
+	.shelf {
+		margin-block: 2.2rem;
+	}
+	.shelf__head {
+		display: flex;
+		align-items: baseline;
+		gap: 0.6rem;
+		margin-bottom: 1rem;
+	}
+	.shelf__title {
+		margin: 0;
+		font-size: 1.4rem;
+	}
+	.shelf__count {
+		color: var(--text-muted);
+	}
+	.shelf__count::before {
+		content: "(";
+	}
+	.shelf__count::after {
+		content: ")";
+	}
+	.shelf__grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+		gap: 1rem;
+	}
+	.shelf__empty {
+		color: var(--text-muted);
+		padding: 1.2rem;
+		border: 1px dashed var(--border);
+		border-radius: var(--radius);
+		text-align: center;
+	}
+</style>

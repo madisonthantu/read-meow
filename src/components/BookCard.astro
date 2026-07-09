@@ -1,0 +1,194 @@
+---
+import type { Book } from "../schemas/book";
+import { formatDate } from "../lib/books";
+import CoverImage from "./CoverImage.astro";
+import StatusBadge from "./StatusBadge.astro";
+import PawRating from "./PawRating.astro";
+
+interface Props {
+	book: Book;
+}
+
+const { book } = Astro.props;
+
+const authors = book.authors.join(", ");
+
+// mono metadata line: series · format · pages
+const meta: string[] = [];
+if (book.series) {
+	meta.push(book.series.number ? `${book.series.name} #${book.series.number}` : book.series.name);
+}
+if (book.format) meta.push(book.format);
+if (book.pages) meta.push(`${book.pages}p`);
+
+const hasReadHistory = book.reads.some((r) => r.started || r.finished);
+const hasDetails = Boolean(book.review || book.notes || hasReadHistory);
+
+// Currently-reading cards get a cat-ear notch flag.
+const isReading = book.status === "currently-reading";
+
+function readLine(r: (typeof book.reads)[number]): string {
+	const s = formatDate(r.started);
+	const f = formatDate(r.finished);
+	const range = s && f ? `${s} → ${f}` : s ? `started ${s}` : f ? `finished ${f}` : "logged";
+	return r.format ? `${range} · ${r.format}` : range;
+}
+---
+
+<article class="card" data-status={book.status} class:list={{ "card--reading": isReading }}>
+	{isReading && <span class="ear" aria-hidden="true" />}
+	<div class="card__cover">
+		<CoverImage book={book} />
+	</div>
+	<div class="card__body">
+		<div class="card__head">
+			<h3 class="card__title">{book.title}</h3>
+			<p class="card__authors">{authors}</p>
+		</div>
+
+		<div class="card__badges">
+			<StatusBadge status={book.status} />
+			<PawRating rating={book.rating} />
+		</div>
+
+		{meta.length > 0 && <p class="card__meta mono">{meta.join(" · ")}</p>}
+
+		{
+			book.tags.length > 0 && (
+				<ul class="card__tags" aria-label="tags">
+					{book.tags.map((t) => (
+						<li class="tag mono">#{t}</li>
+					))}
+				</ul>
+			)
+		}
+
+		{
+			hasDetails && (
+				<details class="card__details">
+					<summary class="mono">field notes</summary>
+					<div class="card__notes">
+						{book.review && <p class="review">{book.review}</p>}
+						{book.notes && <p class="notes">{book.notes}</p>}
+						{hasReadHistory && (
+							<ul class="reads mono" aria-label="read history">
+								{book.reads.map((r) => (
+									<li>{readLine(r)}</li>
+								))}
+							</ul>
+						)}
+					</div>
+				</details>
+			)
+		}
+	</div>
+</article>
+
+<style>
+	.card {
+		position: relative;
+		display: grid;
+		grid-template-columns: 84px 1fr;
+		gap: 0.9rem;
+		padding: 0.9rem;
+		background: var(--surface);
+		border: 1px solid var(--border);
+		border-radius: var(--radius);
+		box-shadow: var(--shadow);
+	}
+	.card--reading {
+		border-color: color-mix(in srgb, var(--status-currently-reading) 55%, var(--border));
+	}
+	/* cat-ear notch on the currently-reading card */
+	.ear {
+		position: absolute;
+		top: -7px;
+		left: 18px;
+		width: 0;
+		height: 0;
+		border-left: 9px solid transparent;
+		border-right: 9px solid transparent;
+		border-bottom: 12px solid var(--status-currently-reading);
+		filter: drop-shadow(0 -1px 0 var(--border));
+	}
+	.card__cover {
+		width: 84px;
+	}
+	.card__body {
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+	}
+	.card__title {
+		font-size: 1rem;
+		margin: 0;
+	}
+	.card__authors {
+		margin: 0.1rem 0 0;
+		color: var(--text-muted);
+		font-size: 0.88rem;
+	}
+	.card__badges {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+	.card__meta {
+		margin: 0;
+	}
+	.card__tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.3rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.tag {
+		background: var(--surface-raised);
+		border: 1px solid var(--border);
+		border-radius: 999px;
+		padding: 0.05em 0.5em;
+		font-size: 0.72rem;
+		color: var(--link);
+	}
+	.card__details {
+		margin-top: 0.1rem;
+	}
+	.card__details summary {
+		cursor: pointer;
+		color: var(--accent-alt);
+		width: fit-content;
+	}
+	.card__details summary::marker {
+		color: var(--border);
+	}
+	.card__notes {
+		margin-top: 0.5rem;
+		padding-left: 0.7rem;
+		border-left: 2px solid var(--border);
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+	}
+	.review {
+		margin: 0;
+	}
+	.notes {
+		margin: 0;
+		color: var(--text-muted);
+		font-size: 0.92rem;
+	}
+	.reads {
+		margin: 0;
+		padding-left: 1.1rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.15rem;
+	}
+	.reads li {
+		color: var(--text-muted);
+	}
+</style>

@@ -1,0 +1,53 @@
+/*
+ * Two layers of custom properties:
+ *   1. Raw kawaii palette — never referenced directly by components.
+ *   2. Semantic tokens — the ONLY thing components use.
+ * A light theme later = one more semantic block; the raw palette stays put.
+ */
+:root {
+	/* ---- Raw palette (do not use directly) ---- */
+	--meow-pink: #f5a3c7;
+	--meow-mint: #a8e6cf;
+	--meow-lilac: #cdb4f0;
+	--meow-violet: #8b6fc9;
+	--meow-cream: #f6ecd9;
+	--meow-red: #f28b82;
+
+	/* violet-black inks: background -> raised surfaces -> borders */
+	--ink-900: #161221;
+	--ink-800: #1f1930;
+	--ink-700: #2a2240;
+	--ink-600: #3a3054;
+
+	/* ---- Semantic tokens (dark theme — the only theme in v1) ---- */
+	--bg: var(--ink-900);
+	--surface: var(--ink-800);
+	--surface-raised: var(--ink-700);
+	--border: var(--ink-600);
+
+	--text: var(--meow-cream);
+	--text-muted: #b3a9cc;
+
+	--accent: var(--meow-pink);
+	--accent-alt: var(--meow-mint);
+	--link: var(--meow-lilac);
+	--focus-ring: var(--meow-mint);
+
+	/* one token per reading status */
+	--status-currently-reading: var(--meow-mint);
+	--status-finished: var(--meow-lilac);
+	--status-paused: var(--meow-cream);
+	--status-dnf: var(--meow-red);
+	--status-want-to-read: var(--meow-pink);
+
+	/* ---- Type ---- */
+	--font-display: "Quicksand Variable", system-ui, sans-serif;
+	--font-body: "Quicksand Variable", system-ui, sans-serif;
+	--font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+
+	/* ---- Spacing / shape ---- */
+	--radius: 14px;
+	--radius-sm: 8px;
+	--shadow: 0 6px 22px rgba(0, 0, 0, 0.35);
+	--maxw: 1040px;
+}

@@ -1,0 +1,59 @@
+---
+interface Props {
+	rating?: number; // 0.5 .. 5 in half steps
+}
+
+const { rating } = Astro.props;
+// Render nothing (not empty chrome) when a book has no rating.
+const show = typeof rating === "number";
+const full = show ? Math.floor(rating!) : 0;
+const hasHalf = show ? rating! % 1 !== 0 : false;
+const paws = [1, 2, 3, 4, 5];
+---
+
+{
+	show && (
+		<span class="paws" role="img" aria-label={`${rating} out of 5 paws`}>
+			{paws.map((i) => {
+				const state = i <= full ? "full" : hasHalf && i === full + 1 ? "half" : "empty";
+				return (
+					<span class="paw" data-state={state} aria-hidden="true">
+						<span class="paw-base">🐾</span>
+						{state === "half" && <span class="paw-fill">🐾</span>}
+					</span>
+				);
+			})}
+		</span>
+	)
+}
+
+<style>
+	.paws {
+		display: inline-flex;
+		gap: 0.1em;
+		font-size: 0.95rem;
+		line-height: 1;
+	}
+	.paw {
+		position: relative;
+		display: inline-block;
+	}
+	/* empty paws are dimmed; full paws are tinted with the accent */
+	.paw-base {
+		filter: grayscale(1) brightness(1.1);
+		opacity: 0.35;
+	}
+	.paw[data-state="full"] .paw-base {
+		filter: none;
+		opacity: 1;
+	}
+	/* half: a full-color paw clipped to 50% width overlaying the dim base */
+	.paw-fill {
+		position: absolute;
+		inset: 0;
+		width: 50%;
+		overflow: hidden;
+		filter: none;
+		opacity: 1;
+	}
+</style>

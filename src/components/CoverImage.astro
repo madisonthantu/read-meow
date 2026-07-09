@@ -1,0 +1,78 @@
+---
+import type { Book } from "../schemas/book";
+import { resolveCover } from "../lib/covers";
+
+interface Props {
+	book: Book;
+}
+
+const { book } = Astro.props;
+const src = resolveCover(book);
+// Cover is decorative — title/authors are adjacent text, so alt="".
+---
+
+<div class="cover">
+	<div class="cover__ph" aria-hidden="true">
+		<span class="cover__paw">₍ᐢ•ﻌ•ᐢ₎</span>
+		<span class="cover__title mono">{book.title}</span>
+	</div>
+	{
+		src && (
+			<img
+				class="cover__img"
+				src={src}
+				alt=""
+				loading="lazy"
+				decoding="async"
+				onerror="this.remove()"
+			/>
+		)
+	}
+</div>
+
+<style>
+	.cover {
+		position: relative;
+		aspect-ratio: 2 / 3;
+		border-radius: var(--radius-sm);
+		overflow: hidden;
+		border: 1px solid var(--border);
+		background: var(--surface-raised);
+	}
+	.cover__img {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		display: block;
+	}
+	/* kawaii CSS placeholder — shown when there's no cover or the img errors out */
+	.cover__ph {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 0.6rem;
+		padding: 0.8rem;
+		text-align: center;
+		background:
+			radial-gradient(120% 90% at 50% 0%, rgba(245, 163, 199, 0.18), transparent 60%),
+			linear-gradient(160deg, var(--surface-raised), var(--surface));
+	}
+	.cover__paw {
+		font-family: var(--font-mono);
+		font-size: 1.4rem;
+		color: var(--accent);
+	}
+	.cover__title {
+		font-size: 0.72rem;
+		color: var(--text-muted);
+		display: -webkit-box;
+		-webkit-line-clamp: 4;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+	}
+</style>

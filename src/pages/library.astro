@@ -1,0 +1,123 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import BookCard from "../components/BookCard.astro";
+import FilterBar from "../components/FilterBar.astro";
+import { STATUSES, type Status } from "../schemas/book";
+
+const books = (await getCollection("books")).map((entry) => entry.data);
+
+const HEADINGS: Record<Status, string> = {
+	"currently-reading": "Currently Reading",
+	finished: "Finished",
+	paused: "Paused",
+	dnf: "Did Not Finish",
+	"want-to-read": "Want to Read",
+};
+
+// Group books by status, preserving the fixed STATUSES display order.
+const groups = STATUSES.map((status) => ({
+	status,
+	heading: HEADINGS[status],
+	books: books.filter((b) => b.status === status),
+})).filter((g) => g.books.length > 0);
+
+const counts = Object.fromEntries(
+	STATUSES.map((s) => [s, books.filter((b) => b.status === s).length]),
+) as Record<Status, number>;
+---
+
+<Base title="Library — Read Meow" description="Every book on the shelf, grouped by status.">
+	<h1>Library</h1>
+	<p class="lede mono">{books.length} books, all logged by paw</p>
+
+	<FilterBar counts={counts} total={books.length} />
+
+	<div data-library>
+		{
+			groups.map((group) => (
+				<section class="group" data-status={group.status}>
+					<div class="group__head">
+						<h2 class="group__title">{group.heading}</h2>
+						<span class="group__count mono">{group.books.length}</span>
+					</div>
+					<div class="group__grid">
+						{group.books.map((book) => (
+							<BookCard book={book} />
+						))}
+					</div>
+				</section>
+			))
+		}
+	</div>
+
+	<style>
+		.lede {
+			margin-top: -0.4rem;
+			color: var(--text-muted);
+		}
+		.group {
+			margin-block: 2rem;
+		}
+		.group__head {
+			display: flex;
+			align-items: baseline;
+			gap: 0.6rem;
+			margin-bottom: 1rem;
+			padding-bottom: 0.4rem;
+			border-bottom: 1px solid var(--border);
+		}
+		.group__title {
+			margin: 0;
+			font-size: 1.3rem;
+		}
+		.group__count {
+			color: var(--text-muted);
+		}
+		.group__count::before {
+			content: "(";
+		}
+		.group__count::after {
+			content: ")";
+		}
+		.group__grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+			gap: 1rem;
+		}
+	</style>
+
+	{/* Progressive enhancement: without JS every group is visible and the bar stays hidden. */}
+	<script>
+		const bar = document.querySelector<HTMLElement>("[data-filterbar]");
+		const groups = Array.from(document.querySelectorAll<HTMLElement>(".group[data-status]"));
+
+		if (bar) {
+			bar.hidden = false;
+			const chips = Array.from(bar.querySelectorAll<HTMLButtonElement>(".chip"));
+
+			function apply(filter: string) {
+				for (const group of groups) {
+					group.hidden = filter !== "all" && group.dataset.status !== filter;
+				}
+				for (const chip of chips) {
+					chip.setAttribute("aria-pressed", String(chip.dataset.filter === filter));
+				}
+			}
+
+			for (const chip of chips) {
+				chip.addEventListener("click", () => {
+					const filter = chip.dataset.filter ?? "all";
+					apply(filter);
+					// Mirror to the hash for deep-linkable filters (#finished).
+					history.replaceState(null, "", filter === "all" ? location.pathname : `#${filter}`);
+				});
+			}
+
+			// Deep-link support: honor an initial #status in the URL.
+			const initial = location.hash.slice(1);
+			const valid = chips.some((c) => c.dataset.filter === initial);
+			if (valid) apply(initial);
+		}
+	</script>
+</Base>

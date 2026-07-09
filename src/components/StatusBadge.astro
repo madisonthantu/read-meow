@@ -1,0 +1,60 @@
+---
+import type { Status } from "../schemas/book";
+
+interface Props {
+	status: Status;
+}
+
+const { status } = Astro.props;
+
+// terminal-tag look: [reading]
+const LABELS: Record<Status, string> = {
+	"currently-reading": "reading",
+	finished: "finished",
+	paused: "paused",
+	dnf: "dnf",
+	"want-to-read": "want to read",
+};
+---
+
+<span class="badge mono" data-status={status}>
+	<span class="bracket" aria-hidden="true">[</span>{LABELS[status]}<span
+		class="bracket"
+		aria-hidden="true">]</span
+	>
+</span>
+
+<style>
+	.badge {
+		--c: var(--border);
+		display: inline-flex;
+		align-items: center;
+		gap: 0.05em;
+		padding: 0.15em 0.5em;
+		border: 1px solid var(--c);
+		border-radius: 999px;
+		color: var(--c);
+		background: color-mix(in srgb, var(--c) 12%, transparent);
+		font-size: 0.72rem;
+		line-height: 1.4;
+		white-space: nowrap;
+	}
+	.badge[data-status="currently-reading"] {
+		--c: var(--status-currently-reading);
+	}
+	.badge[data-status="finished"] {
+		--c: var(--status-finished);
+	}
+	.badge[data-status="paused"] {
+		--c: var(--status-paused);
+	}
+	.badge[data-status="dnf"] {
+		--c: var(--status-dnf);
+	}
+	.badge[data-status="want-to-read"] {
+		--c: var(--status-want-to-read);
+	}
+	.bracket {
+		opacity: 0.6;
+	}
+</style>

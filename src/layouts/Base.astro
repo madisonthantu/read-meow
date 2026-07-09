@@ -1,0 +1,174 @@
+---
+import "../styles/global.css";
+import { withBase } from "../lib/url";
+
+interface Props {
+	title: string;
+	description?: string;
+}
+
+const { title, description = "A cozy, kawaii dark-mode book tracker." } = Astro.props;
+
+const nav = [
+	{ href: withBase("/"), label: "Home" },
+	{ href: withBase("/library/"), label: "Library" },
+];
+// Normalize for active-link comparison (Astro.url.pathname keeps the base).
+const here = Astro.url.pathname.replace(/\/$/, "");
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="generator" content={Astro.generator} />
+		<link rel="icon" href={withBase("/favicon.ico")} />
+		<link rel="icon" type="image/png" sizes="32x32" href={withBase("/favicon-32x32.png")} />
+		<link rel="icon" type="image/png" sizes="16x16" href={withBase("/favicon-16x16.png")} />
+		<link rel="apple-touch-icon" href={withBase("/favicon.png")} />
+		<meta name="description" content={description} />
+		<title>{title}</title>
+	</head>
+	<body>
+		<a class="skip-link" href="#main">Skip to content</a>
+		<header class="site-header">
+			<div class="container header-inner">
+				<a class="brand" href={withBase("/")}>
+					<span class="brand-mark" aria-hidden="true">🐾</span>
+					<span class="brand-name">Read&nbsp;Meow</span>
+					<span class="brand-cursor mono" aria-hidden="true">_</span>
+				</a>
+				<nav class="site-nav" aria-label="Primary">
+					{
+						nav.map((item) => {
+							const target = item.href.replace(/\/$/, "");
+							const active = here === target;
+							return (
+								<a
+									href={item.href}
+									class="nav-link mono"
+									aria-current={active ? "page" : undefined}
+								>
+									{item.label}
+								</a>
+							);
+						})
+					}
+				</nav>
+			</div>
+		</header>
+
+		<main id="main" class="container site-main">
+			<slot />
+		</main>
+
+		<footer class="site-footer">
+			<div class="container">
+				<p class="mono">
+					<span aria-hidden="true">=^..^=</span> logged by hand · built with Astro ·
+					<a href="https://github.com/madisonthantu/read-meow">source</a>
+				</p>
+			</div>
+		</footer>
+
+		<style>
+			.skip-link {
+				position: absolute;
+				left: 50%;
+				transform: translateX(-50%) translateY(-150%);
+				background: var(--accent);
+				color: var(--ink-900);
+				padding: 0.5rem 1rem;
+				border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+				font-family: var(--font-mono);
+				z-index: 10;
+				transition: transform 0.15s ease;
+			}
+			.skip-link:focus {
+				transform: translateX(-50%) translateY(0);
+				text-decoration: none;
+			}
+
+			.site-header {
+				border-bottom: 1px solid var(--border);
+				background: color-mix(in srgb, var(--surface) 70%, transparent);
+				backdrop-filter: blur(8px);
+				position: sticky;
+				top: 0;
+				z-index: 5;
+			}
+			.header-inner {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 1rem;
+				padding-block: 0.85rem;
+			}
+			.brand {
+				display: inline-flex;
+				align-items: baseline;
+				gap: 0.4rem;
+				font-family: var(--font-display);
+				font-weight: 700;
+				font-size: 1.25rem;
+				color: var(--text);
+			}
+			.brand:hover {
+				text-decoration: none;
+			}
+			.brand-mark {
+				font-size: 1.1rem;
+			}
+			.brand-cursor {
+				color: var(--accent-alt);
+				animation: blink 1.1s steps(1) infinite;
+			}
+			@keyframes blink {
+				50% {
+					opacity: 0;
+				}
+			}
+			@media (prefers-reduced-motion: reduce) {
+				.brand-cursor {
+					animation: none;
+				}
+			}
+
+			.site-nav {
+				display: flex;
+				gap: 0.35rem;
+			}
+			.nav-link {
+				color: var(--text-muted);
+				padding: 0.35rem 0.7rem;
+				border-radius: var(--radius-sm);
+				border: 1px solid transparent;
+			}
+			.nav-link:hover {
+				color: var(--text);
+				background: var(--surface-raised);
+				text-decoration: none;
+			}
+			.nav-link[aria-current="page"] {
+				color: var(--accent-alt);
+				border-color: var(--border);
+				background: var(--surface);
+			}
+
+			.site-main {
+				padding-block: clamp(1.5rem, 4vw, 3rem);
+				min-height: 60vh;
+			}
+
+			.site-footer {
+				border-top: 1px solid var(--border);
+				padding-block: 1.5rem;
+				margin-top: 3rem;
+			}
+			.site-footer p {
+				margin: 0;
+			}
+		</style>
+	</body>
+</html>

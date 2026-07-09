@@ -7,11 +7,19 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "npm run validate && astro build",
     "preview": "astro preview",
+    "validate": "tsx scripts/validate.ts",
+    "schema": "tsx scripts/gen-schema.ts",
     "astro": "astro"
   },
   "dependencies": {
+    "@fontsource-variable/quicksand": "^5.2.10",
+    "@fontsource/jetbrains-mono": "^5.2.8",
     "astro": "^7.0.7"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.0",
+    "zod-to-json-schema": "^3.25.2"
   }
 }

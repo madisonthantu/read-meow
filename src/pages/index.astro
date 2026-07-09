@@ -1,19 +1,64 @@
 ---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import Shelf from "../components/Shelf.astro";
+import { currentlyReading, recentReads, favorites } from "../lib/books";
+import { withBase } from "../lib/url";
 
+const books = (await getCollection("books")).map((entry) => entry.data);
+
+const reading = currentlyReading(books);
+const recent = recentReads(books, 8);
+const favs = favorites(books);
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" href="/favicon.ico" />
-		<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-		<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-		<link rel="apple-touch-icon" href="/favicon.png" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Base title="Read Meow — a cozy book tracker">
+	<section class="intro">
+		<h1>
+			Read Meow <span class="intro__paw" aria-hidden="true">₍ᐢ•ﻌ•ᐢ₎</span>
+		</h1>
+		<p class="intro__tagline mono">
+			<span class="prompt" aria-hidden="true">~/reading $</span> books, logged by paw
+		</p>
+		<p class="intro__desc">
+			A hand-tended shelf of what I'm reading. Peek at the
+			<a href={withBase("/library/")}>full library</a> for everything.
+		</p>
+	</section>
+
+	<Shelf
+		title="Currently Reading"
+		books={reading}
+		emptyMessage="the cat is napping between books 🐈‍⬛💤"
+	/>
+	<Shelf title="Recent Reads" books={recent} />
+	<Shelf title="Favorites" books={favs} />
+
+	<style>
+		.intro {
+			margin-bottom: 1rem;
+		}
+		.intro h1 {
+			font-size: clamp(2rem, 6vw, 3rem);
+			margin-bottom: 0.3rem;
+		}
+		.intro__paw {
+			font-family: var(--font-mono);
+			font-size: 0.5em;
+			color: var(--accent);
+			vertical-align: middle;
+		}
+		.intro__tagline {
+			font-size: 0.95rem;
+			margin: 0 0 0.6rem;
+		}
+		.prompt {
+			color: var(--accent-alt);
+		}
+		.intro__desc {
+			margin: 0;
+			color: var(--text-muted);
+			max-width: 52ch;
+		}
+	</style>
+</Base>

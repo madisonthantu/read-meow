@@ -1,0 +1,36 @@
+---
+import Base from "../layouts/Base.astro";
+import { withBase } from "../lib/url";
+---
+
+<Base title="Lost kitten — Read Meow" description="This page wandered off.">
+	<div class="lost">
+		<pre class="lost__cat mono" aria-hidden="true">
+  ／l、
+（ﾟ､ ｡ ７
+  l  ~ヽ
+  じしf_,)ノ</pre>
+		<h1>404 — lost kitten</h1>
+		<p class="lost__msg mono">this page wandered off the shelf.</p>
+		<p><a href={withBase("/")}>← back home</a></p>
+	</div>
+
+	<style>
+		.lost {
+			text-align: center;
+			padding-block: clamp(2rem, 8vw, 5rem);
+		}
+		.lost__cat {
+			color: var(--accent);
+			font-size: 1rem;
+			line-height: 1.3;
+			margin: 0 0 1.5rem;
+		}
+		.lost h1 {
+			font-size: clamp(1.6rem, 5vw, 2.4rem);
+		}
+		.lost__msg {
+			color: var(--text-muted);
+		}
+	</style>
+</Base>

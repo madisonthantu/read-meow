@@ -19,11 +19,98 @@
 			"dateAdded": "2024-02-28"
 		},
 		{
-			"id": "placeholder-want-to-read",
-			"title": "Placeholder Want-to-Read",
-			"authors": ["Placeholder Author"],
+			"id": "piranesi",
+			"title": "Piranesi",
+			"authors": ["Susanna Clarke"],
+			"status": "currently-reading",
+			"reads": [{ "started": "2026-06-20" }],
+			"moods": ["dreamy", "mysterious"],
+			"tags": ["magical-realism", "solitude"],
+			"format": "ebook",
+			"favorite": false,
+			"isbn": "9781635575637",
+			"pages": 245,
+			"dateAdded": "2026-06-15"
+		},
+		{
+			"id": "the-fifth-season",
+			"title": "The Fifth Season",
+			"authors": ["N.K. Jemisin"],
+			"status": "paused",
+			"reads": [{ "started": "2025-10-25" }],
+			"moods": ["intense", "bleak"],
+			"tags": ["apocalypse", "found-family"],
+			"format": "print",
+			"favorite": false,
+			"pages": 512,
+			"series": { "name": "The Broken Earth", "number": 1 },
+			"dateAdded": "2025-10-20"
+		},
+		{
+			"id": "infinite-jest",
+			"title": "Infinite Jest",
+			"authors": ["David Foster Wallace"],
+			"status": "dnf",
+			"reads": [{ "started": "2025-01-10" }],
+			"review": "The cat and I both lost interest around page 200.",
+			"moods": ["overwhelming"],
+			"tags": ["postmodern", "doorstopper"],
+			"format": "print",
+			"favorite": false,
+			"pages": 1079,
+			"dateAdded": "2025-01-05"
+		},
+		{
+			"id": "tress-of-the-emerald-sea",
+			"title": "Tress of the Emerald Sea",
+			"authors": ["Brandon Sanderson"],
 			"status": "want-to-read",
-			"dateAdded": "2026-07-08"
+			"moods": ["whimsical", "adventurous"],
+			"tags": ["cosmere", "swashbuckling"],
+			"format": "ebook",
+			"favorite": false,
+			"dateAdded": "2026-05-01"
+		},
+		{
+			"id": "babel",
+			"title": "Babel",
+			"authors": ["R.F. Kuang"],
+			"status": "want-to-read",
+			"dateAdded": "2026-04-10"
+		},
+		{
+			"id": "the-house-in-the-cerulean-sea",
+			"title": "The House in the Cerulean Sea",
+			"authors": ["TJ Klune"],
+			"status": "finished",
+			"rating": 5,
+			"reads": [
+				{ "started": "2023-08-05", "finished": "2023-08-20" },
+				{ "started": "2026-02-01", "finished": "2026-02-10", "format": "audio" }
+			],
+			"review": "A warm blanket of a book. Reread it on audio and it still purred.",
+			"notes": "The narrator's voice for Lucy is exactly what I imagined the first time through.",
+			"moods": ["cozy", "hopeful", "found-family"],
+			"tags": ["found-family", "queer-romance"],
+			"format": "print",
+			"favorite": true,
+			"pages": 398,
+			"dateAdded": "2023-08-01"
+		},
+		{
+			"id": "legends-and-lattes",
+			"title": "Legends & Lattes",
+			"authors": ["Travis Baldree"],
+			"status": "finished",
+			"rating": 4,
+			"reads": [{ "started": "2024-11-12", "finished": "2024-11-18" }],
+			"review": "Low-stakes cozy fantasy about opening a coffee shop. Exactly what it says on the tin.",
+			"moods": ["cozy", "gentle"],
+			"tags": ["found-family", "slice-of-life"],
+			"format": "ebook",
+			"favorite": false,
+			"pages": 296,
+			"dateAdded": "2024-11-11"
 		}
 	]
 }

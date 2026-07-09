@@ -1,0 +1,114 @@
+---
+import { STATUSES, type Status } from "../schemas/book";
+
+interface Props {
+	counts: Record<Status, number>;
+	total: number;
+}
+
+const { counts, total } = Astro.props;
+
+const LABELS: Record<Status, string> = {
+	"currently-reading": "reading",
+	finished: "finished",
+	paused: "paused",
+	dnf: "dnf",
+	"want-to-read": "want to read",
+};
+
+// Only offer filters for statuses that actually have books.
+const active = STATUSES.filter((s) => counts[s] > 0);
+---
+
+{/* Server-rendered hidden; the inline filter script on library.astro unhides it. */}
+<div class="filterbar" data-filterbar hidden>
+	<span class="filterbar__label mono">filter:</span>
+	<div class="filterbar__buttons" role="group" aria-label="Filter by status">
+		<button type="button" class="chip mono" data-filter="all" aria-pressed="true">
+			all <span class="chip__count">{total}</span>
+		</button>
+		{
+			active.map((status) => (
+				<button
+					type="button"
+					class="chip mono"
+					data-filter={status}
+					data-status={status}
+					aria-pressed="false"
+				>
+					{LABELS[status]} <span class="chip__count">{counts[status]}</span>
+				</button>
+			))
+		}
+	</div>
+</div>
+
+<style>
+	.filterbar {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 0.6rem;
+		margin-bottom: 1.5rem;
+		padding: 0.7rem 0.9rem;
+		background: var(--surface);
+		border: 1px solid var(--border);
+		border-radius: var(--radius);
+	}
+	.filterbar__label {
+		color: var(--text-muted);
+	}
+	.filterbar__buttons {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+	}
+	.chip {
+		--c: var(--border);
+		cursor: pointer;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35em;
+		padding: 0.25em 0.7em;
+		border: 1px solid var(--border);
+		border-radius: 999px;
+		background: var(--surface-raised);
+		color: var(--text-muted);
+		font-size: 0.78rem;
+		transition:
+			color 0.12s ease,
+			border-color 0.12s ease,
+			background 0.12s ease;
+	}
+	.chip[data-status="currently-reading"] {
+		--c: var(--status-currently-reading);
+	}
+	.chip[data-status="finished"] {
+		--c: var(--status-finished);
+	}
+	.chip[data-status="paused"] {
+		--c: var(--status-paused);
+	}
+	.chip[data-status="dnf"] {
+		--c: var(--status-dnf);
+	}
+	.chip[data-status="want-to-read"] {
+		--c: var(--status-want-to-read);
+	}
+	.chip:hover {
+		color: var(--text);
+		border-color: var(--c);
+	}
+	.chip[aria-pressed="true"] {
+		color: var(--ink-900);
+		background: var(--c);
+		border-color: var(--c);
+		font-weight: 500;
+	}
+	.chip__count {
+		opacity: 0.7;
+	}
+	.chip[aria-pressed="true"] .chip__count {
+		opacity: 0.85;
+	}
+</style>
