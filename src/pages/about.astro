@@ -1,0 +1,176 @@
+---
+import Base from "../layouts/Base.astro";
+import { withBase } from "../lib/url";
+
+const stack = [
+	["source", "Hardcover — I log & rate books in their app; it's the source of truth"],
+	["sync", "a script pulls my shelves via Hardcover's GraphQL API → books.json"],
+	["data", "a single Zod-validated JSON file, regenerated on each sync"],
+	["framework", "Astro, static output, TypeScript strict"],
+	["client-js", "≈none — one tiny vanilla script for the Library filter"],
+	["type", "Quicksand + JetBrains Mono, self-hosted"],
+	["host", "GitHub Pages, deployed by GitHub Actions on every push"],
+];
+---
+
+<Base
+	title="About — Read Meow"
+	description="Who made Read Meow, what it is, and how it works."
+>
+	<section class="about-hero">
+		<h1>About <span class="paw" aria-hidden="true">₍ᐢ•ﻌ•ᐢ₎</span></h1>
+		<p class="mono lede">
+			<span class="prompt" aria-hidden="true">~/read-meow $</span> whoami
+		</p>
+	</section>
+
+	<section class="prose">
+		<h2>Hi, I'm Madison</h2>
+		<p>
+			I'm a software engineer who <strong>wants to</strong> read a lot. By day I build enterprise AI
+			automation and multi-agent systems at <strong>Kindo</strong>; the rest of
+			the time you'll usually find me somewhere in the middle of a very long
+			novel. I studied computer science (M.S. at Columbia, focused on machine
+			learning) and have a soft spot for literary fiction, doorstoppers, and the
+			occasional cozy fantasy.
+		</p>
+		<p>
+			You can find more of my work over on my
+			<a href="https://madisonthantu.github.io/about_mgt/">personal site</a>.
+		</p>
+
+		<h2>What is this?</h2>
+		<p>
+			<strong>Read Meow</strong> is my personal reading tracker — a cozy, public
+			bookshelf I can link from my site instead of pointing people at Goodreads
+			or StoryGraph. It shows what I'm
+			<a href={withBase("/")}>currently reading</a>, what I've recently finished,
+			and my <a href={withBase("/library/")}>whole library</a>, with the
+			occasional field note and a paw rating or two.
+		</p>
+		<p>
+			The goal was something low-maintenance and entirely my own: no fragile
+			third-party embeds, no account required to read it, and a look that's a
+			little more <em>me</em> than a generic book site — dark, kawaii, and
+			quietly coder-themed.
+		</p>
+
+		<h2>How it's made</h2>
+		<p>
+			I keep my reading in <a href="https://hardcover.app/">Hardcover</a>, and a
+			sync script mirrors those shelves into this site. Everything is static and
+			open source — poke around the
+			<a href="https://github.com/madisonthantu/read-meow">repo</a> if you're
+			curious.
+		</p>
+
+		<dl class="stack" aria-label="How Read Meow is built">
+			{
+				stack.map(([k, v]) => (
+					<div class="stack__row">
+						<dt class="mono">{k}</dt>
+						<dd>{v}</dd>
+					</div>
+				))
+			}
+		</dl>
+
+		<p class="mono outro">
+			<span class="prompt" aria-hidden="true">~/read-meow $</span> exit
+			<span class="cursor" aria-hidden="true">▊</span>
+		</p>
+	</section>
+
+	<style>
+		.about-hero {
+			margin-bottom: 1.5rem;
+		}
+		.about-hero h1 {
+			font-size: clamp(2rem, 6vw, 3rem);
+			margin-bottom: 0.3rem;
+		}
+		.paw {
+			font-family: var(--font-mono);
+			font-size: 0.42em;
+			color: var(--accent);
+			vertical-align: middle;
+		}
+		.lede {
+			margin: 0;
+		}
+		.prompt {
+			color: var(--accent-alt);
+		}
+
+		.prose {
+			max-width: 68ch;
+		}
+		.prose h2 {
+			font-size: 1.35rem;
+			margin-top: 2rem;
+			color: var(--accent);
+		}
+		.prose p {
+			margin: 0 0 1rem;
+		}
+		.prose strong {
+			color: var(--text);
+		}
+
+		.stack {
+			margin: 1.25rem 0 1.5rem;
+			padding: 1rem 1.1rem;
+			background: var(--surface);
+			border: 1px solid var(--border);
+			border-radius: var(--radius);
+		}
+		.stack__row {
+			display: grid;
+			grid-template-columns: 6.5rem 1fr;
+			gap: 0.75rem;
+			padding: 0.4rem 0;
+			border-bottom: 1px dashed var(--border);
+		}
+		.stack__row:last-child {
+			border-bottom: 0;
+		}
+		.stack dt {
+			color: var(--accent-alt);
+			font-size: 0.82rem;
+		}
+		.stack dt::before {
+			content: "› ";
+			opacity: 0.6;
+		}
+		.stack dd {
+			margin: 0;
+			color: var(--text-muted);
+		}
+
+		.outro {
+			margin-top: 1.5rem;
+			color: var(--text-muted);
+		}
+		.cursor {
+			color: var(--accent-alt);
+			animation: blink 1.1s steps(1) infinite;
+		}
+		@keyframes blink {
+			50% {
+				opacity: 0;
+			}
+		}
+		@media (prefers-reduced-motion: reduce) {
+			.cursor {
+				animation: none;
+			}
+		}
+
+		@media (max-width: 480px) {
+			.stack__row {
+				grid-template-columns: 1fr;
+				gap: 0.15rem;
+			}
+		}
+	</style>
+</Base>
