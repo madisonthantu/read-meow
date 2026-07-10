@@ -1,116 +1,2214 @@
 {
-	"$schema": "./books.schema.json",
-	"books": [
-		{
-			"id": "the-long-way-to-a-small-angry-planet",
-			"title": "The Long Way to a Small, Angry Planet",
-			"authors": ["Becky Chambers"],
-			"status": "finished",
-			"rating": 4.5,
-			"reads": [{ "started": "2024-03-02", "finished": "2024-03-18" }],
-			"review": "Found family in space. Purred the whole time.",
-			"moods": ["cozy", "hopeful"],
-			"tags": ["found-family", "space-opera"],
-			"format": "print",
-			"favorite": true,
-			"isbn": "9780062444134",
-			"pages": 464,
-			"series": { "name": "Wayfarers", "number": 1 },
-			"dateAdded": "2024-02-28"
-		},
-		{
-			"id": "piranesi",
-			"title": "Piranesi",
-			"authors": ["Susanna Clarke"],
-			"status": "currently-reading",
-			"reads": [{ "started": "2026-06-20" }],
-			"moods": ["dreamy", "mysterious"],
-			"tags": ["magical-realism", "solitude"],
-			"format": "ebook",
-			"favorite": false,
-			"isbn": "9781635575637",
-			"pages": 245,
-			"dateAdded": "2026-06-15"
-		},
-		{
-			"id": "the-fifth-season",
-			"title": "The Fifth Season",
-			"authors": ["N.K. Jemisin"],
-			"status": "paused",
-			"reads": [{ "started": "2025-10-25" }],
-			"moods": ["intense", "bleak"],
-			"tags": ["apocalypse", "found-family"],
-			"format": "print",
-			"favorite": false,
-			"pages": 512,
-			"series": { "name": "The Broken Earth", "number": 1 },
-			"dateAdded": "2025-10-20"
-		},
-		{
-			"id": "infinite-jest",
-			"title": "Infinite Jest",
-			"authors": ["David Foster Wallace"],
-			"status": "dnf",
-			"reads": [{ "started": "2025-01-10" }],
-			"review": "The cat and I both lost interest around page 200.",
-			"moods": ["overwhelming"],
-			"tags": ["postmodern", "doorstopper"],
-			"format": "print",
-			"favorite": false,
-			"pages": 1079,
-			"dateAdded": "2025-01-05"
-		},
-		{
-			"id": "tress-of-the-emerald-sea",
-			"title": "Tress of the Emerald Sea",
-			"authors": ["Brandon Sanderson"],
-			"status": "want-to-read",
-			"moods": ["whimsical", "adventurous"],
-			"tags": ["cosmere", "swashbuckling"],
-			"format": "ebook",
-			"favorite": false,
-			"dateAdded": "2026-05-01"
-		},
-		{
-			"id": "babel",
-			"title": "Babel",
-			"authors": ["R.F. Kuang"],
-			"status": "want-to-read",
-			"dateAdded": "2026-04-10"
-		},
-		{
-			"id": "the-house-in-the-cerulean-sea",
-			"title": "The House in the Cerulean Sea",
-			"authors": ["TJ Klune"],
-			"status": "finished",
-			"rating": 5,
-			"reads": [
-				{ "started": "2023-08-05", "finished": "2023-08-20" },
-				{ "started": "2026-02-01", "finished": "2026-02-10", "format": "audio" }
-			],
-			"review": "A warm blanket of a book. Reread it on audio and it still purred.",
-			"notes": "The narrator's voice for Lucy is exactly what I imagined the first time through.",
-			"moods": ["cozy", "hopeful", "found-family"],
-			"tags": ["found-family", "queer-romance"],
-			"format": "print",
-			"favorite": true,
-			"pages": 398,
-			"dateAdded": "2023-08-01"
-		},
-		{
-			"id": "legends-and-lattes",
-			"title": "Legends & Lattes",
-			"authors": ["Travis Baldree"],
-			"status": "finished",
-			"rating": 4,
-			"reads": [{ "started": "2024-11-12", "finished": "2024-11-18" }],
-			"review": "Low-stakes cozy fantasy about opening a coffee shop. Exactly what it says on the tin.",
-			"moods": ["cozy", "gentle"],
-			"tags": ["found-family", "slice-of-life"],
-			"format": "ebook",
-			"favorite": false,
-			"pages": 296,
-			"dateAdded": "2024-11-11"
-		}
-	]
+  "$schema": "./books.schema.json",
+  "books": [
+    {
+      "id": "the-god-of-small-things",
+      "title": "The God of Small Things",
+      "authors": [
+        "Arundhati Roy"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/editions/26462647/6872387639204960-book-cover-the-god-of-small-things-by-arundhati-roy-3351402541.jpg",
+      "pages": 344,
+      "dateAdded": "2025-12-02",
+      "hardcoverId": "719"
+    },
+    {
+      "id": "the-makioka-sisters",
+      "title": "The Makioka Sisters",
+      "authors": [
+        "Jun'ichirō Tanizaki"
+      ],
+      "status": "finished",
+      "reads": [
+        {
+          "format": "print"
+        }
+      ],
+      "moods": [],
+      "tags": [],
+      "format": "print",
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/26056545/96856e42164d4b6b8cd93ef87c80c34d9948dd5e.jpeg",
+      "pages": 530,
+      "dateAdded": "2023-08-28",
+      "hardcoverId": "4205"
+    },
+    {
+      "id": "a-visit-from-the-goon-squad",
+      "title": "A Visit from the Goon Squad",
+      "authors": [
+        "Jennifer Egan"
+      ],
+      "status": "finished",
+      "rating": 5,
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/30400488/be5fd0661f044488345da40a2c70a7e4aea41fe8.jpeg",
+      "pages": 289,
+      "dateAdded": "2023-11-07",
+      "hardcoverId": "10099"
+    },
+    {
+      "id": "song-of-solomon",
+      "title": "Song of Solomon",
+      "authors": [
+        "Toni Morrison"
+      ],
+      "status": "finished",
+      "rating": 5,
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/17211031/83aaf2ed-88b1-4884-ba1d-dea950da5a53.jpeg",
+      "pages": 369,
+      "dateAdded": "2023-11-07",
+      "hardcoverId": "25854"
+    },
+    {
+      "id": "purple-hibiscus",
+      "title": "Purple Hibiscus",
+      "authors": [
+        "Chimamanda Ngozi Adichie"
+      ],
+      "status": "finished",
+      "rating": 5,
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/4584312/ba7bdd01f301c33b82dbccba6cab46b228afb30c.jpeg",
+      "pages": 400,
+      "dateAdded": "2023-11-07",
+      "hardcoverId": "30322"
+    },
+    {
+      "id": "of-human-bondage",
+      "title": "Of Human Bondage",
+      "authors": [
+        "W. Somerset Maugham"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/external_data/42405086/97c4969f9c05ed08e0b8944048332ebd716e6846.jpeg",
+      "pages": 618,
+      "dateAdded": "2025-09-23",
+      "hardcoverId": "44968"
+    },
+    {
+      "id": "homegoing",
+      "title": "Homegoing",
+      "authors": [
+        "Yaa Gyasi"
+      ],
+      "status": "finished",
+      "reads": [
+        {
+          "format": "print"
+        }
+      ],
+      "moods": [],
+      "tags": [],
+      "format": "print",
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/5153622/357f518c6ccd2dc209b52687794a73571c819d10.jpeg",
+      "pages": 468,
+      "dateAdded": "2023-11-07",
+      "hardcoverId": "51466"
+    },
+    {
+      "id": "normal-people",
+      "title": "Normal People",
+      "authors": [
+        "Sally Rooney"
+      ],
+      "status": "finished",
+      "rating": 5,
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/editions/30402559/2802629647590855.jpeg",
+      "pages": 273,
+      "dateAdded": "2023-11-07",
+      "hardcoverId": "61787"
+    },
+    {
+      "id": "the-kite-runner",
+      "title": "The Kite Runner",
+      "authors": [
+        "Khaled Hosseini"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/editions/30406169/3842999574958230.jpg",
+      "pages": 401,
+      "dateAdded": "2023-11-15",
+      "hardcoverId": "71101"
+    },
+    {
+      "id": "the-red-tent",
+      "title": "The Red Tent",
+      "authors": [
+        "Anita Diamant"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/30879595/3937577fe0e7c345980e13d4c6862a8e162e861d.jpeg",
+      "pages": 418,
+      "dateAdded": "2023-11-15",
+      "hardcoverId": "80222"
+    },
+    {
+      "id": "memoirs-of-a-geisha",
+      "title": "Memoirs of a Geisha",
+      "authors": [
+        "Arthur Golden"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/25729231/6ba53f20cc0e345e112d84ea41adea26d2b5ade9.jpeg",
+      "pages": 435,
+      "dateAdded": "2023-11-15",
+      "hardcoverId": "82069"
+    },
+    {
+      "id": "free-food-for-millionaires",
+      "title": "Free Food for Millionaires",
+      "authors": [
+        "Min Jin Lee"
+      ],
+      "status": "finished",
+      "rating": 5,
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/external_data/59542083/32187fdfc6e32584b195b2a7ef457f3570a534a7.jpeg",
+      "pages": 577,
+      "dateAdded": "2023-11-07",
+      "hardcoverId": "103369"
+    },
+    {
+      "id": "the-orphan-masters-son",
+      "title": "The Orphan Master's Son",
+      "authors": [
+        "Adam Johnson"
+      ],
+      "status": "finished",
+      "reads": [
+        {
+          "finished": "2025-09-01",
+          "format": "print"
+        }
+      ],
+      "moods": [],
+      "tags": [],
+      "format": "print",
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/6217378/2e17525873b7c712b07c57b8d270bdff50a11960.jpeg",
+      "pages": 465,
+      "dateAdded": "2025-09-29",
+      "hardcoverId": "105179"
+    },
+    {
+      "id": "pachinko",
+      "title": "Pachinko",
+      "authors": [
+        "Min Jin Lee"
+      ],
+      "status": "finished",
+      "rating": 5,
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/external_data/40192242/fc70a33370b7cfd91a8b5356e33f3225f675156e.jpeg",
+      "pages": 484,
+      "dateAdded": "2023-11-07",
+      "hardcoverId": "127044"
+    },
+    {
+      "id": "never-let-me-go",
+      "title": "Never Let Me Go",
+      "authors": [
+        "Kazuo Ishiguro"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/external_data/46506540/42538243519a7ec280aea12b7dfe11a109fbf6ac.jpeg",
+      "pages": 288,
+      "dateAdded": "2026-05-21",
+      "hardcoverId": "132314"
+    },
+    {
+      "id": "the-remains-of-the-day",
+      "title": "The Remains of the Day",
+      "authors": [
+        "Kazuo Ishiguro"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/28184720/69b94f6c-9fed-4626-a31e-a61c78d626f6.jpg",
+      "pages": 245,
+      "dateAdded": "2023-11-16",
+      "hardcoverId": "136692"
+    },
+    {
+      "id": "the-vanishing-half",
+      "title": "The Vanishing Half",
+      "authors": [
+        "Brit Bennett"
+      ],
+      "status": "finished",
+      "rating": 5,
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/book_mappings/7332392/d168f7fb4cffd49660e3caf0fe382a4d323e59a1.jpeg",
+      "pages": 352,
+      "dateAdded": "2023-11-07",
+      "hardcoverId": "167936"
+    },
+    {
+      "id": "prodigal-summer",
+      "title": "Prodigal Summer",
+      "authors": [
+        "Barbara Kingsolver"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/28358726/324a7a863757e4f48db2e951472bb5590df5f626.jpeg",
+      "pages": 644,
+      "dateAdded": "2025-05-04",
+      "hardcoverId": "176448"
+    },
+    {
+      "id": "a-little-life",
+      "title": "A Little Life",
+      "authors": [
+        "Hanya Yanagihara"
+      ],
+      "status": "finished",
+      "rating": 5,
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/774817/0bdba65a5c5c95da0a4a2cac8c6eeb447d6d5947.jpeg",
+      "pages": 720,
+      "dateAdded": "2023-11-07",
+      "hardcoverId": "179241"
+    },
+    {
+      "id": "the-iron-heel",
+      "title": "The Iron Heel",
+      "authors": [
+        "Jack London"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/23238978/1920e78d5396934ebd7e9eb2063032290509d1e9.jpeg",
+      "pages": 292,
+      "dateAdded": "2024-04-20",
+      "hardcoverId": "187380"
+    },
+    {
+      "id": "a-tale-of-two-cities",
+      "title": "A Tale of Two Cities",
+      "authors": [
+        "Charles Dickens"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/editions/30993384/5863012235736511-content.jpeg",
+      "pages": 544,
+      "dateAdded": "2023-11-15",
+      "hardcoverId": "187436"
+    },
+    {
+      "id": "night-watch",
+      "title": "Night Watch",
+      "authors": [
+        "Terry Pratchett"
+      ],
+      "status": "finished",
+      "reads": [
+        {
+          "format": "print"
+        }
+      ],
+      "moods": [],
+      "tags": [],
+      "format": "print",
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/31519121/4d88695273a0fd31a37f570468a539619181b039.jpeg",
+      "pages": 484,
+      "dateAdded": "2025-09-29",
+      "hardcoverId": "197349"
+    },
+    {
+      "id": "kafka-on-the-shore",
+      "title": "Kafka on the Shore",
+      "authors": [
+        "Haruki Murakami"
+      ],
+      "status": "finished",
+      "reads": [
+        {
+          "format": "print"
+        }
+      ],
+      "moods": [],
+      "tags": [],
+      "format": "print",
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/editions/31645214/7751038927873328.jpg",
+      "pages": 467,
+      "dateAdded": "2023-11-07",
+      "hardcoverId": "207877"
+    },
+    {
+      "id": "the-brothers-karamazov",
+      "title": "The Brothers Karamazov",
+      "authors": [
+        "Fyodor Dostoevsky"
+      ],
+      "status": "finished",
+      "reads": [
+        {
+          "finished": "2025-09-29",
+          "format": "print"
+        }
+      ],
+      "moods": [],
+      "tags": [],
+      "format": "print",
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/31370986/f057a871e6635e92341a5d3c47840dd16a91c543.jpeg",
+      "pages": 796,
+      "dateAdded": "2025-09-24",
+      "hardcoverId": "212258"
+    },
+    {
+      "id": "lonesome-dove",
+      "title": "Lonesome Dove",
+      "authors": [
+        "Larry McMurtry"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/19581037/7e5ebaa6216442ce822be903cc46c996b43a8ac7.jpeg",
+      "pages": 866,
+      "dateAdded": "2026-05-16",
+      "hardcoverId": "221025"
+    },
+    {
+      "id": "the-overstory",
+      "title": "The Overstory",
+      "authors": [
+        "Richard Powers"
+      ],
+      "status": "finished",
+      "reads": [
+        {
+          "started": "2023-10-25",
+          "finished": "2023-11-15",
+          "format": "print"
+        }
+      ],
+      "moods": [],
+      "tags": [],
+      "format": "print",
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/30401461/19567cead6be7afe3c46572b7219daa6620b892b.jpeg",
+      "pages": 502,
+      "dateAdded": "2023-11-07",
+      "hardcoverId": "243129"
+    },
+    {
+      "id": "to-the-lighthouse",
+      "title": "To the Lighthouse",
+      "authors": [
+        "Virginia Woolf"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/18970180/7335767e23690cf6477d0039e5730b6277d4417e.jpeg",
+      "pages": 260,
+      "dateAdded": "2026-05-16",
+      "hardcoverId": "252416"
+    },
+    {
+      "id": "life-after-death-the-burden-of-proof",
+      "title": "Life After Death: The Burden of Proof",
+      "authors": [
+        "Deepak Chopra"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/21055963/8299984-L.jpg",
+      "pages": 304,
+      "dateAdded": "2023-10-05",
+      "hardcoverId": "258440"
+    },
+    {
+      "id": "rebecca",
+      "title": "Rebecca",
+      "authors": [
+        "Daphne du Maurier"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/30908630/4aec62a83748259134ed1d275e56f77ff96fbb83.jpeg",
+      "pages": 428,
+      "dateAdded": "2023-12-08",
+      "hardcoverId": "263530"
+    },
+    {
+      "id": "the-stranger",
+      "title": "The Stranger",
+      "authors": [
+        "Albert Camus"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/15655608/419742-L.jpg",
+      "pages": 134,
+      "dateAdded": "2023-11-15",
+      "hardcoverId": "266084"
+    },
+    {
+      "id": "middlemarch",
+      "title": "Middlemarch",
+      "authors": [
+        "George Eliot"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/20453387/1a99a5003dd99a2e80a96bacee7307b69ad9352d.jpeg",
+      "pages": 853,
+      "dateAdded": "2026-05-16",
+      "hardcoverId": "311751"
+    },
+    {
+      "id": "a-woman-is-no-man",
+      "title": "A Woman Is No Man",
+      "authors": [
+        "Etaf Rum"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/external_data/26689516/73345baa8a436a49f99f55573747b694e9713312.jpeg",
+      "pages": 336,
+      "dateAdded": "2026-05-04",
+      "hardcoverId": "335082"
+    },
+    {
+      "id": "east-of-eden",
+      "title": "East of Eden",
+      "authors": [
+        "John Steinbeck"
+      ],
+      "status": "finished",
+      "reads": [
+        {
+          "started": "2026-05-20",
+          "finished": "2026-06-30",
+          "format": "print"
+        }
+      ],
+      "moods": [],
+      "tags": [],
+      "format": "print",
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/editions/15959731/9342576066956334-eastofeden2.jpg",
+      "pages": 601,
+      "dateAdded": "2026-05-20",
+      "hardcoverId": "338117"
+    },
+    {
+      "id": "the-return-of-the-native",
+      "title": "The Return of the Native",
+      "authors": [
+        "Thomas Hardy"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/15006430/6f4f50e23bd1545a4085dfc493aa54a66de305d3.jpeg",
+      "pages": 314,
+      "dateAdded": "2025-09-23",
+      "hardcoverId": "338970"
+    },
+    {
+      "id": "fates-and-furies",
+      "title": "Fates and Furies",
+      "authors": [
+        "Lauren Groff"
+      ],
+      "status": "finished",
+      "reads": [
+        {
+          "format": "print"
+        }
+      ],
+      "moods": [],
+      "tags": [],
+      "format": "print",
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/27159737/ff1da8811d919c2a38674b9aa8291a7f0a9e9e5d.jpeg",
+      "dateAdded": "2023-11-07",
+      "hardcoverId": "340585"
+    },
+    {
+      "id": "the-bell-jar",
+      "title": "The Bell Jar",
+      "authors": [
+        "Sylvia Plath"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/editions/26012618/337747029847346-thebelljar2.jpg",
+      "pages": 234,
+      "dateAdded": "2023-11-15",
+      "hardcoverId": "342142"
+    },
+    {
+      "id": "the-poisonwood-bible",
+      "title": "The Poisonwood Bible",
+      "authors": [
+        "Barbara Kingsolver"
+      ],
+      "status": "finished",
+      "reads": [
+        {
+          "format": "print"
+        }
+      ],
+      "moods": [],
+      "tags": [],
+      "format": "print",
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/external_data/43339398/d51b0ef958eb60b39da3ad94963c78df5d7c09c3.jpeg",
+      "pages": 576,
+      "dateAdded": "2023-11-07",
+      "hardcoverId": "355510"
+    },
+    {
+      "id": "the-mars-room",
+      "title": "The Mars Room",
+      "authors": [
+        "Rachel Kushner"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/external_data/38947227/18d1a84e725d59ecd33d3194869f3847e45cadd4.jpeg",
+      "pages": 354,
+      "dateAdded": "2025-12-02",
+      "hardcoverId": "362741"
+    },
+    {
+      "id": "the-bluest-eye",
+      "title": "The Bluest Eye",
+      "authors": [
+        "Toni Morrison"
+      ],
+      "status": "finished",
+      "rating": 5,
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/external_data/42437748/6778e56629eaa4a607d61573f5792ccc0f4671b1.jpeg",
+      "pages": 205,
+      "dateAdded": "2023-11-07",
+      "hardcoverId": "373323"
+    },
+    {
+      "id": "beloved",
+      "title": "Beloved",
+      "authors": [
+        "Toni Morrison"
+      ],
+      "status": "finished",
+      "rating": 5,
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/editions/17695341/9080646121191414.jpg",
+      "pages": 362,
+      "dateAdded": "2023-11-07",
+      "hardcoverId": "374373"
+    },
+    {
+      "id": "little-women",
+      "title": "Little Women",
+      "authors": [
+        "Louisa May Alcott"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/26091088/6c8ca035efb9e9dbed40a7f45c64aaa924c2b578.jpeg",
+      "pages": 818,
+      "dateAdded": "2023-11-15",
+      "hardcoverId": "374551"
+    },
+    {
+      "id": "shuggie-bain",
+      "title": "Shuggie Bain",
+      "authors": [
+        "Douglas Stuart"
+      ],
+      "status": "finished",
+      "reads": [
+        {
+          "started": "2023-09-27",
+          "finished": "2023-10-17",
+          "format": "print"
+        }
+      ],
+      "moods": [],
+      "tags": [],
+      "format": "print",
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/30400843/5b8443f185b18920ee5ec117854d0a8f060471ea.jpeg",
+      "pages": 448,
+      "dateAdded": "2023-11-07",
+      "hardcoverId": "375414"
+    },
+    {
+      "id": "the-brief-wondrous-life-of-oscar-wao",
+      "title": "The Brief Wondrous Life of Oscar Wao",
+      "authors": [
+        "Junot Díaz"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/30402348/28cf993080cf5d0e4ab0a120bbe3050168565da6.jpeg",
+      "pages": 360,
+      "dateAdded": "2023-11-15",
+      "hardcoverId": "375620"
+    },
+    {
+      "id": "a-thousand-splendid-suns",
+      "title": "A Thousand Splendid Suns",
+      "authors": [
+        "Khaled Hosseini"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/external_data/24940052/59ad59ca7c66a094a7fe06e7c955f2aa384816a3.jpeg",
+      "pages": 372,
+      "dateAdded": "2023-11-15",
+      "hardcoverId": "375663"
+    },
+    {
+      "id": "madame-bovary",
+      "title": "Madame Bovary",
+      "authors": [
+        "Gustave Flaubert"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/13534214/ab0ccd956ece6f16cb3225855c468fb59998dcc2.jpeg",
+      "pages": 256,
+      "dateAdded": "2026-05-16",
+      "hardcoverId": "379529"
+    },
+    {
+      "id": "americanah",
+      "title": "Americanah",
+      "authors": [
+        "Chimamanda Ngozi Adichie"
+      ],
+      "status": "finished",
+      "rating": 5,
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/30664490/879f430f5faaa193145128e7520ba946c56cc1f3.jpeg",
+      "pages": 477,
+      "dateAdded": "2023-11-07",
+      "hardcoverId": "382102"
+    },
+    {
+      "id": "half-of-a-yellow-sun",
+      "title": "Half of a Yellow Sun",
+      "authors": [
+        "Chimamanda Ngozi Adichie"
+      ],
+      "status": "finished",
+      "rating": 5,
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/2830886/59de7fb4f0128021efaafb18753229377507e7ee.jpeg",
+      "pages": 541,
+      "dateAdded": "2023-11-07",
+      "hardcoverId": "382134"
+    },
+    {
+      "id": "great-expectations",
+      "title": "Great Expectations",
+      "authors": [
+        "Charles Dickens"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/12272570/ad2e6fbb-1056-49c9-aa17-1a75e0c97a0f.jpg",
+      "pages": 512,
+      "dateAdded": "2023-12-08",
+      "hardcoverId": "383866"
+    },
+    {
+      "id": "wuthering-heights",
+      "title": "Wuthering Heights",
+      "authors": [
+        "Emily Brontë"
+      ],
+      "status": "finished",
+      "reads": [
+        {
+          "started": "2025-12-30",
+          "finished": "2026-03-18",
+          "format": "print"
+        }
+      ],
+      "moods": [],
+      "tags": [],
+      "format": "print",
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/10342255/9cd80aacd1d00db0d02a6d0019bc5cb946871387.jpeg",
+      "pages": 432,
+      "dateAdded": "2025-12-31",
+      "hardcoverId": "386401"
+    },
+    {
+      "id": "1q84",
+      "title": "1Q84",
+      "authors": [
+        "Haruki Murakami",
+        "Philip Gabriel"
+      ],
+      "status": "finished",
+      "reads": [
+        {
+          "started": "2023-12-13",
+          "finished": "2024-02-07",
+          "format": "print"
+        },
+        {
+          "finished": "2024-02-13",
+          "format": "print"
+        }
+      ],
+      "moods": [],
+      "tags": [],
+      "format": "print",
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/editions/28550547/2665591638920066.jpg",
+      "pages": 1184,
+      "dateAdded": "2024-01-31",
+      "hardcoverId": "427687"
+    },
+    {
+      "id": "the-hitchhikers-guide-to-the-galaxy",
+      "title": "The Hitchhiker's Guide to the Galaxy",
+      "authors": [
+        "Douglas Adams"
+      ],
+      "status": "finished",
+      "rating": 5,
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/21490281/d9b48333ac7a69ebe0aa5573fe0ff032e6f97508.jpeg",
+      "pages": 199,
+      "dateAdded": "2023-11-07",
+      "hardcoverId": "427798"
+    },
+    {
+      "id": "deacon-king-kong",
+      "title": "Deacon King Kong",
+      "authors": [
+        "James   McBride"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/external_data/60971179/f0051809a02f060c3670b340c4b91643bdc928af.jpeg",
+      "dateAdded": "2023-11-26",
+      "hardcoverId": "428032"
+    },
+    {
+      "id": "hamnet",
+      "title": "Hamnet",
+      "authors": [
+        "Maggie O'Farrell"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/book_mappings/7332877/83142cb3982272f35dc23b0c491e0cb39c5165ec.jpeg",
+      "dateAdded": "2023-11-26",
+      "hardcoverId": "428411"
+    },
+    {
+      "id": "south-of-the-border-west-of-the-sun",
+      "title": "South of the Border, West of the Sun",
+      "authors": [
+        "Haruki Murakami"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/editions/26722323/8544636274292159.jpeg",
+      "pages": 213,
+      "dateAdded": "2026-05-21",
+      "hardcoverId": "428610"
+    },
+    {
+      "id": "the-nickel-boys",
+      "title": "The Nickel Boys",
+      "authors": [
+        "Colson Whitehead"
+      ],
+      "status": "finished",
+      "rating": 5,
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/external_data/22653371/7521d17c0457188b18004dfe55f88689baf5491d.jpeg",
+      "pages": 224,
+      "dateAdded": "2023-11-07",
+      "hardcoverId": "430515"
+    },
+    {
+      "id": "hard-boiled-wonderland",
+      "title": "Hard-Boiled Wonderland and the End of the World",
+      "authors": [
+        "Haruki Murakami"
+      ],
+      "status": "finished",
+      "reads": [
+        {
+          "started": "2026-05-01",
+          "finished": "2026-06-08",
+          "format": "print"
+        }
+      ],
+      "moods": [],
+      "tags": [],
+      "format": "print",
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/12481743/13c3012a-3e61-4f5b-b0b4-5ab99bc756bf.jpg",
+      "pages": 416,
+      "dateAdded": "2025-05-04",
+      "hardcoverId": "430705"
+    },
+    {
+      "id": "kitchen-1975",
+      "title": "Kitchen",
+      "authors": [
+        "Banana Yoshimoto"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/books/430725/5967175731539391.jpg",
+      "pages": 153,
+      "dateAdded": "2026-01-27",
+      "hardcoverId": "430725"
+    },
+    {
+      "id": "underworld",
+      "title": "Underworld",
+      "authors": [
+        "Don DeLillo"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/external_data/42423611/9a202bd02e7ad7ad70c610f5ff9fdc0c65fb642a.jpeg",
+      "pages": 832,
+      "dateAdded": "2026-05-14",
+      "hardcoverId": "431445"
+    },
+    {
+      "id": "conversations-with-friends",
+      "title": "Conversations with Friends",
+      "authors": [
+        "Sally Rooney"
+      ],
+      "status": "finished",
+      "reads": [
+        {
+          "format": "print"
+        }
+      ],
+      "moods": [],
+      "tags": [],
+      "format": "print",
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/external_data/26693500/9b243a19e5896591d5416ddb3ae0d3f55725630a.jpeg",
+      "pages": 321,
+      "dateAdded": "2023-08-28",
+      "hardcoverId": "431463"
+    },
+    {
+      "id": "the-sympathizer",
+      "title": "The Sympathizer",
+      "authors": [
+        "Viet Thanh Nguyen"
+      ],
+      "status": "finished",
+      "reads": [
+        {
+          "format": "print"
+        }
+      ],
+      "moods": [],
+      "tags": [],
+      "format": "print",
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/book_mappings/7333155/59315a8592e62243b770ecfc35d7f5e6745c2a7d.jpeg",
+      "pages": 384,
+      "dateAdded": "2023-11-07",
+      "hardcoverId": "432357"
+    },
+    {
+      "id": "cloud-cuckoo-land",
+      "title": "Cloud Cuckoo Land",
+      "authors": [
+        "Anthony Doerr"
+      ],
+      "status": "finished",
+      "reads": [
+        {
+          "started": "2023-11-26",
+          "finished": "2023-12-13",
+          "format": "print"
+        }
+      ],
+      "moods": [],
+      "tags": [],
+      "format": "print",
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/book_mappings/7332689/38e9dfefa5ef31828884a4c7146d0b2d38230eea.jpeg",
+      "pages": 640,
+      "dateAdded": "2023-11-15",
+      "hardcoverId": "432664"
+    },
+    {
+      "id": "the-most-fun-we-ever-had",
+      "title": "The Most Fun We Ever Had",
+      "authors": [
+        "Claire Lombardo"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/30402427/content.jpeg",
+      "dateAdded": "2025-07-09",
+      "hardcoverId": "433193"
+    },
+    {
+      "id": "the-unbearable-lightness-of-being",
+      "title": "The Unbearable Lightness of Being",
+      "authors": [
+        "Milan Kundera"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/book_mappings/7332985/84dbb147f5985a35aab6e5605c62ebf7a6339690.jpeg",
+      "pages": 305,
+      "dateAdded": "2023-11-15",
+      "hardcoverId": "433209"
+    },
+    {
+      "id": "flight-behavior",
+      "title": "Flight Behavior",
+      "authors": [
+        "Barbara Kingsolver"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/30483795/aa9cef492d6599d26132f2cf880c0cacc77b579b.jpeg",
+      "pages": 464,
+      "dateAdded": "2023-10-04",
+      "hardcoverId": "433286"
+    },
+    {
+      "id": "white-teeth",
+      "title": "White Teeth",
+      "authors": [
+        "Zadie Smith"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/26029405/833f46a74cd169c08b71049c4195d2262d79e35d.jpeg",
+      "pages": 448,
+      "dateAdded": "2023-12-08",
+      "hardcoverId": "434559"
+    },
+    {
+      "id": "absalom-absalom",
+      "title": "Absalom, Absalom!",
+      "authors": [
+        "William Faulkner"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/editions/10323350/8314970812960885.jpg",
+      "pages": 306,
+      "dateAdded": "2026-05-14",
+      "hardcoverId": "434576"
+    },
+    {
+      "id": "homeland-elegies",
+      "title": "Homeland Elegies",
+      "authors": [
+        "Ayad Akhtar"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/external_data/59661428/4fe7615cbe10b525564a6a91b1b07e800792e8ef.jpeg",
+      "pages": 384,
+      "dateAdded": "2023-11-26",
+      "hardcoverId": "434667"
+    },
+    {
+      "id": "salt-houses",
+      "title": "Salt Houses",
+      "authors": [
+        "Hala Alyan"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/external_data/59604694/5411d1bbe2dbd94aa1f337acb255c7be73fada18.jpeg",
+      "pages": 320,
+      "dateAdded": "2026-05-16",
+      "hardcoverId": "434707"
+    },
+    {
+      "id": "how-beautiful-we-were",
+      "title": "How Beautiful We Were",
+      "authors": [
+        "Imbolo Mbue"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/external_data/59384933/df601203aa3df0f5c4f29bcbe46062aada0d585b.jpeg",
+      "dateAdded": "2023-11-26",
+      "hardcoverId": "434886"
+    },
+    {
+      "id": "the-love-songs-of-web-du-bois",
+      "title": "The Love Songs of W.E.B. Du Bois",
+      "authors": [
+        "Honorée Fanonne Jeffers"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/15927450/f88491233dd8363ecc4083f60b58f541eb6ab645.jpeg",
+      "pages": 816,
+      "dateAdded": "2023-11-26",
+      "hardcoverId": "436356"
+    },
+    {
+      "id": "to-paradise",
+      "title": "To Paradise",
+      "authors": [
+        "Hanya Yanagihara"
+      ],
+      "status": "finished",
+      "reads": [
+        {
+          "format": "print"
+        }
+      ],
+      "moods": [],
+      "tags": [],
+      "format": "print",
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/external_data/642525/74f9e2b05edb6e1b2850091d860b704d32ba662a.jpeg",
+      "pages": 688,
+      "dateAdded": "2023-11-07",
+      "hardcoverId": "436870"
+    },
+    {
+      "id": "a-childrens-bible",
+      "title": "A Children's Bible",
+      "authors": [
+        "Lydia Millet"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/external_data/3064478/9cb538b297e5565d11f99d3f44ed0205b568b3ff.jpeg",
+      "pages": 225,
+      "dateAdded": "2023-11-26",
+      "hardcoverId": "436958"
+    },
+    {
+      "id": "crossroads",
+      "title": "Crossroads",
+      "authors": [
+        "Jonathan Franzen"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/editions/1388496/25ea934b-7fbd-42c0-8d64-e606db82591a.jpg",
+      "pages": 629,
+      "dateAdded": "2025-07-09",
+      "hardcoverId": "437192"
+    },
+    {
+      "id": "when-we-cease-to-understand-the-world",
+      "title": "When We Cease to Understand the World",
+      "authors": [
+        "Benjamín Labatut"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/external_data/59508430/ada95f71e07752b30ae3ffc5c41025355ae56d90.jpeg",
+      "pages": 192,
+      "dateAdded": "2023-11-26",
+      "hardcoverId": "445032"
+    },
+    {
+      "id": "the-miracles-of-the-namiya-general-store",
+      "title": "The Miracles of the Namiya General Store",
+      "authors": [
+        "Keigo Higashino"
+      ],
+      "status": "finished",
+      "reads": [
+        {
+          "started": "2023-11-14",
+          "finished": "2023-11-26",
+          "format": "print"
+        }
+      ],
+      "moods": [],
+      "tags": [],
+      "format": "print",
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/30584128/df8380ee-5b68-44e7-9eae-04088618683d.jpg",
+      "pages": 320,
+      "dateAdded": "2023-11-14",
+      "hardcoverId": "450682"
+    },
+    {
+      "id": "against-the-loveless-world",
+      "title": "Against the Loveless World",
+      "authors": [
+        "Susan Abulhawa"
+      ],
+      "status": "finished",
+      "reads": [
+        {
+          "started": "2023-10-17",
+          "finished": "2023-10-25",
+          "format": "print"
+        }
+      ],
+      "moods": [],
+      "tags": [],
+      "format": "print",
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/9534257/10289062-L.jpg",
+      "dateAdded": "2023-11-07",
+      "hardcoverId": "450701"
+    },
+    {
+      "id": "sea-of-tranquility",
+      "title": "Sea of Tranquility",
+      "authors": [
+        "Emily St. John Mandel"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/30448568/a39e8ab0-6ef7-485e-8a50-c1a70e77b8cf.jpg",
+      "pages": 272,
+      "dateAdded": "2023-11-15",
+      "hardcoverId": "454688"
+    },
+    {
+      "id": "trust",
+      "title": "Trust",
+      "authors": [
+        "Hernán Díaz"
+      ],
+      "status": "finished",
+      "reads": [
+        {
+          "format": "print"
+        }
+      ],
+      "moods": [],
+      "tags": [],
+      "format": "print",
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/30409525/01214a6a-a0ec-4cc5-82ea-0dcfa15147f2.png",
+      "pages": 416,
+      "dateAdded": "2023-08-28",
+      "hardcoverId": "455027"
+    },
+    {
+      "id": "crime-and-punishment",
+      "title": "Crime and Punishment",
+      "authors": [
+        "Fyodor Dostoevsky",
+        "Robin Feuer Miller"
+      ],
+      "status": "finished",
+      "reads": [
+        {
+          "started": "2025-09-29",
+          "finished": "2025-11-25",
+          "format": "print"
+        }
+      ],
+      "moods": [],
+      "tags": [],
+      "format": "print",
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/11223468/295861-L.jpg",
+      "pages": 536,
+      "dateAdded": "2025-09-23",
+      "hardcoverId": "469783"
+    },
+    {
+      "id": "the-wind-up-bird-chronicle",
+      "title": "The Wind-Up Bird Chronicle",
+      "authors": [
+        "Haruki Murakami"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/editions/30387653/7f3a72c2-328a-494c-bfea-0c884f8fcf47.jpg",
+      "pages": 607,
+      "dateAdded": "2025-05-04",
+      "hardcoverId": "469816"
+    },
+    {
+      "id": "swanns-way",
+      "title": "Swann's Way",
+      "authors": [
+        "Marcel Proust"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/30394642/730fc71dc1f3c6460eea32bca24422bb2170fcc0.jpeg",
+      "pages": 465,
+      "dateAdded": "2026-05-16",
+      "hardcoverId": "473611"
+    },
+    {
+      "id": "the-master-and-margarita",
+      "title": "The Master and Margarita",
+      "authors": [
+        "Mikhail Bulgakov"
+      ],
+      "status": "finished",
+      "reads": [
+        {
+          "started": "2025-12-07",
+          "finished": "2026-05-01",
+          "format": "print"
+        }
+      ],
+      "moods": [],
+      "tags": [],
+      "format": "print",
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/30461159/3f334c2b-9b69-4f92-bf0d-1f4e3b083318.jpg",
+      "pages": 432,
+      "dateAdded": "2025-09-23",
+      "hardcoverId": "473854"
+    },
+    {
+      "id": "the-count-of-monte-cristo",
+      "title": "The Count of Monte Cristo",
+      "authors": [
+        "Alexandre Dumas"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/22062767/3432f1033b04d23e47edea3a864bb956f3b6346e.jpeg",
+      "pages": 1276,
+      "dateAdded": "2023-11-15",
+      "hardcoverId": "473869"
+    },
+    {
+      "id": "all-the-light-we-cannot-see",
+      "title": "All the Light We Cannot See",
+      "authors": [
+        "Anthony Doerr"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/30399751/aaeaae1a-e378-46ed-b982-ce2180f9a863.png",
+      "pages": 531,
+      "dateAdded": "2023-11-16",
+      "hardcoverId": "478556"
+    },
+    {
+      "id": "tomorrow-and-tomorrow-and-tomorrow",
+      "title": "Tomorrow, and Tomorrow, and Tomorrow",
+      "authors": [
+        "Gabrielle Zevin"
+      ],
+      "status": "finished",
+      "reads": [
+        {
+          "format": "print"
+        }
+      ],
+      "moods": [],
+      "tags": [],
+      "format": "print",
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/30535150/2efdfd508a803c89913fd6e987f69048a17c89c6.jpeg",
+      "pages": 496,
+      "dateAdded": "2023-11-07",
+      "hardcoverId": "479910"
+    },
+    {
+      "id": "the-narrow-road-to-the-deep-north",
+      "title": "The Narrow Road to the Deep North",
+      "authors": [
+        "Richard Flanagan"
+      ],
+      "status": "finished",
+      "rating": 5,
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/30421530/e78321d5268a2810b68be973136fe737cf88fbfe.jpeg",
+      "pages": 465,
+      "dateAdded": "2023-11-07",
+      "hardcoverId": "481542"
+    },
+    {
+      "id": "the-death-of-the-heart",
+      "title": "The Death of the Heart",
+      "authors": [
+        "Elizabeth Bowen"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/30950619/950f26d6-b22c-44af-87bb-4a8aa9bd0179.jpg",
+      "pages": 432,
+      "dateAdded": "2025-09-23",
+      "hardcoverId": "489159"
+    },
+    {
+      "id": "i-who-have-never-known-men",
+      "title": "I Who Have Never Known Men",
+      "authors": [
+        "Jacqueline Harpman"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/30584481/30b8077a24fe1e99055ff4e2c9a0fc0f73104b4a.jpeg",
+      "pages": 208,
+      "dateAdded": "2026-05-16",
+      "hardcoverId": "498097"
+    },
+    {
+      "id": "demon-copperhead",
+      "title": "Demon Copperhead",
+      "authors": [
+        "Barbara Kingsolver"
+      ],
+      "status": "want-to-read",
+      "reads": [
+        {
+          "format": "print"
+        }
+      ],
+      "moods": [],
+      "tags": [],
+      "format": "print",
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/30513018/8fec1e23-f6ff-4dc6-bb53-837f99d315a6.jpg",
+      "pages": 556,
+      "dateAdded": "2023-11-07",
+      "hardcoverId": "512106"
+    },
+    {
+      "id": "we-measure-the-earth-with-our-bodies",
+      "title": "We Measure the Earth with Our Bodies",
+      "authors": [
+        "Tsering Yangzom Lama"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/30603941/content.jpeg",
+      "pages": 368,
+      "dateAdded": "2026-05-16",
+      "hardcoverId": "513071"
+    },
+    {
+      "id": "our-share-of-night",
+      "title": "Our Share of Night",
+      "authors": [
+        "Mariana Enriquez"
+      ],
+      "status": "finished",
+      "reads": [
+        {
+          "started": "2024-01-31",
+          "finished": "2025-05-04",
+          "format": "print"
+        }
+      ],
+      "moods": [],
+      "tags": [],
+      "format": "print",
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/30465514/383b7fc1f175bb47eda20772a0d2f72b6c804f8e.jpeg",
+      "pages": 720,
+      "dateAdded": "2024-01-31",
+      "hardcoverId": "513142"
+    },
+    {
+      "id": "the-temple-of-the-golden-pavilion",
+      "title": "The Temple of the Golden Pavilion",
+      "authors": [
+        "Yukio Mishima",
+        "Fumi Komatsu"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/30472003/76afb919dda2652cab3e3d50062490bfae9f6a46.jpeg",
+      "pages": 281,
+      "dateAdded": "2026-05-14",
+      "hardcoverId": "519019"
+    },
+    {
+      "id": "heated-rivalry",
+      "title": "Heated Rivalry",
+      "authors": [
+        "Rachel Reid"
+      ],
+      "status": "finished",
+      "reads": [
+        {
+          "started": "2026-01-10",
+          "finished": "2026-01-17",
+          "format": "ebook"
+        }
+      ],
+      "moods": [],
+      "tags": [],
+      "format": "ebook",
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/32508798/62c09422-138d-42ef-81d9-a9599e2fba5c.jpg",
+      "pages": 368,
+      "dateAdded": "2026-01-10",
+      "hardcoverId": "524964"
+    },
+    {
+      "id": "stay-true",
+      "title": "Stay True",
+      "authors": [
+        "Hua Hsu"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/editions/30508970/8827228814208412.jpg",
+      "pages": 204,
+      "dateAdded": "2023-11-15",
+      "hardcoverId": "550938"
+    },
+    {
+      "id": "the-long-game",
+      "title": "The Long Game",
+      "authors": [
+        "Rachel Reid"
+      ],
+      "status": "finished",
+      "reads": [
+        {
+          "started": "2026-01-17",
+          "finished": "2026-01-17",
+          "format": "print"
+        }
+      ],
+      "moods": [],
+      "tags": [],
+      "format": "print",
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/31750734/7ca8ca91-e226-4d65-905d-425b4586523c.jpg",
+      "pages": 414,
+      "dateAdded": "2026-01-17",
+      "hardcoverId": "552426"
+    },
+    {
+      "id": "the-seven-moons-of-maali-almeida",
+      "title": "The Seven Moons of Maali Almeida",
+      "authors": [
+        "Shehan Karunatilaka"
+      ],
+      "status": "finished",
+      "reads": [
+        {
+          "started": "2023-09-20",
+          "finished": "2023-09-27",
+          "format": "print"
+        }
+      ],
+      "moods": [],
+      "tags": [],
+      "format": "print",
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/30518652/153c3250f4039d95bdf97bf77ed3386f95cb8625.jpeg",
+      "pages": 406,
+      "dateAdded": "2023-11-07",
+      "hardcoverId": "558737"
+    },
+    {
+      "id": "chain-gang-all-stars",
+      "title": "Chain-Gang All-Stars",
+      "authors": [
+        "Nana Kwame Adjei-Brenyah"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/30550475/19d44f36e3e73f4df22591b24faeb292c34337b8.jpeg",
+      "pages": 384,
+      "dateAdded": "2023-12-07",
+      "hardcoverId": "584785"
+    },
+    {
+      "id": "the-dangers-of-smoking-in-bed",
+      "title": "The Dangers of Smoking in Bed: Stories",
+      "authors": [
+        "Mariana Enriquez"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/30477843/6a64569eb78b679420f1ba417e0cbd6375a3a3a6.jpeg",
+      "pages": 187,
+      "dateAdded": "2026-06-22",
+      "hardcoverId": "649235"
+    },
+    {
+      "id": "birnam-wood",
+      "title": "Birnam Wood",
+      "authors": [
+        "Eleanor Catton"
+      ],
+      "status": "finished",
+      "reads": [
+        {
+          "started": "2023-08-28",
+          "finished": "2023-09-07",
+          "format": "print"
+        }
+      ],
+      "moods": [],
+      "tags": [],
+      "format": "print",
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/external_data/59785084/314cff03459ffa6d07cdb5a86b2f37026499a062.jpeg",
+      "pages": 423,
+      "dateAdded": "2023-11-07",
+      "hardcoverId": "654401"
+    },
+    {
+      "id": "the-covenant-of-water",
+      "title": "The Covenant of Water",
+      "authors": [
+        "Abraham Verghese"
+      ],
+      "status": "finished",
+      "reads": [
+        {
+          "started": "2023-09-07",
+          "finished": "2023-09-20",
+          "format": "print"
+        }
+      ],
+      "moods": [],
+      "tags": [],
+      "format": "print",
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/external_data/61513243/6e3c1584a9a564fa958d733274dc78c1054958a2.jpeg",
+      "pages": 627,
+      "dateAdded": "2023-11-07",
+      "hardcoverId": "659692"
+    },
+    {
+      "id": "don-quixote",
+      "title": "Don Quixote",
+      "authors": [
+        "Miguel de Cervantes Saavedra"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/external_data/25818030/7696d4e1246ccb1315aedc0afb5bc46237666ad4.jpeg",
+      "pages": 992,
+      "dateAdded": "2026-05-27",
+      "hardcoverId": "748391"
+    },
+    {
+      "id": "parable-of-the-sower",
+      "title": "Parable of the Sower",
+      "authors": [
+        "Octavia E. Butler"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/30746776/3c6e51d5-12d8-4a5c-80b0-218305fea787.jpg",
+      "pages": 400,
+      "dateAdded": "2025-12-02",
+      "hardcoverId": "748661"
+    },
+    {
+      "id": "norwegian-wood",
+      "title": "Norwegian Wood",
+      "authors": [
+        "Haruki Murakami"
+      ],
+      "status": "finished",
+      "rating": 5,
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/editions/11016885/4821932419507615.jpg",
+      "pages": 298,
+      "dateAdded": "2023-11-07",
+      "hardcoverId": "776952"
+    },
+    {
+      "id": "the-fraud-2023",
+      "title": "The Fraud",
+      "authors": [
+        "Zadie Smith"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/external_data/2473266/a161ef784d787abe2cb313f6fa7a383f95f6f81a.jpeg",
+      "dateAdded": "2024-01-19",
+      "hardcoverId": "789482"
+    },
+    {
+      "id": "tom-lake",
+      "title": "Tom Lake",
+      "authors": [
+        "Ann Patchett"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/30816053/2685286b-8db2-4f52-a43c-3c04cd87f78b.jpg",
+      "dateAdded": "2023-11-15",
+      "hardcoverId": "807805"
+    },
+    {
+      "id": "night-watch-2023",
+      "title": "Night Watch",
+      "authors": [
+        "Jayne Anne Phillips"
+      ],
+      "status": "finished",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/30947817/a86fc8d798038ff935e78629453818a061422e46.jpeg",
+      "pages": 276,
+      "dateAdded": "2025-05-05",
+      "hardcoverId": "923202"
+    },
+    {
+      "id": "james",
+      "title": "James",
+      "authors": [
+        "Percival Everett"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/external_data/61346674/caff7309b465f9633e166709b0215c12aa392aff.jpeg",
+      "pages": 320,
+      "dateAdded": "2024-01-24",
+      "hardcoverId": "1010023"
+    },
+    {
+      "id": "888-love-and-the-divine-burden-of-numbers",
+      "title": "888 Love and the Divine Burden of Numbers: A Novel",
+      "authors": [
+        "Abraham Chang"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/external_data/60234598/baab5112b6bf91eb5c0cc7bf851e417d76a42408.jpeg",
+      "dateAdded": "2024-04-30",
+      "hardcoverId": "1061511"
+    },
+    {
+      "id": "above-the-salt",
+      "title": "Above the Salt",
+      "authors": [
+        "Katherine Vaz"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/external_data/60234627/ab949e5f88e2cb0720634455da30b6f7710efc5c.jpeg",
+      "dateAdded": "2023-11-15",
+      "hardcoverId": "1061540"
+    },
+    {
+      "id": "real-americans",
+      "title": "Real Americans",
+      "authors": [
+        "Rachel Khong"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/external_data/60962791/b2a5fe28990bcacb63fede930726ee29cdb4aa05.jpeg",
+      "pages": 401,
+      "dateAdded": "2024-01-24",
+      "hardcoverId": "1061562"
+    },
+    {
+      "id": "the-little-liar",
+      "title": "The Little Liar",
+      "authors": [
+        "Mitch Albom"
+      ],
+      "status": "finished",
+      "reads": [
+        {
+          "started": "2025-05-04",
+          "finished": "2025-09-24",
+          "format": "print"
+        }
+      ],
+      "moods": [],
+      "tags": [],
+      "format": "print",
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/31145097/0fcd9c0f6b2e0d3167139f6228e94ab6ff93ceb3.jpeg",
+      "pages": 333,
+      "dateAdded": "2025-05-05",
+      "hardcoverId": "1121117"
+    },
+    {
+      "id": "the-god-of-the-woods",
+      "title": "The God of the Woods",
+      "authors": [
+        "Liz Moore"
+      ],
+      "status": "finished",
+      "reads": [
+        {
+          "started": "2025-11-25",
+          "finished": "2025-12-07",
+          "format": "print"
+        }
+      ],
+      "moods": [],
+      "tags": [],
+      "format": "print",
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/editions/31172530/1691217550745585.jpeg",
+      "pages": 490,
+      "dateAdded": "2025-05-08",
+      "hardcoverId": "1148409"
+    },
+    {
+      "id": "great-expectations-2024",
+      "title": "Great Expectations",
+      "authors": [
+        "Vinson Cunningham"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/external_data/60389976/abaef069ec52c4195bf90a62695b8f784b520554.jpeg",
+      "pages": 273,
+      "dateAdded": "2024-05-30",
+      "hardcoverId": "1239257"
+    },
+    {
+      "id": "the-tree-doctor-2024",
+      "title": "The Tree Doctor",
+      "authors": [
+        "Marie Mutsuki Mockett"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/external_data/60484467/c41db830345b07c41a692b4f7373d4f24f64a0d3.jpeg",
+      "dateAdded": "2024-04-30",
+      "hardcoverId": "1357752"
+    },
+    {
+      "id": "blood-meridian",
+      "title": "Blood Meridian: Or the Evening Redness in the West",
+      "authors": [
+        "Cormac McCarthy"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/30459828/51615725-cb20-41dd-aa08-a82c4157f11b.jpg",
+      "pages": 365,
+      "dateAdded": "2026-05-14",
+      "hardcoverId": "1363747"
+    },
+    {
+      "id": "taiwan-travelogue",
+      "title": "Taiwan Travelogue",
+      "authors": [
+        "Yang Shuang-zi"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/31608455/f45e990e63b27bcf157e673287de48ad079f2642.jpeg",
+      "pages": 320,
+      "dateAdded": "2026-05-21",
+      "hardcoverId": "1548048"
+    },
+    {
+      "id": "the-dream-hotel",
+      "title": "The Dream Hotel",
+      "authors": [
+        "Laila Lalami"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/external_data/61792080/69cea9c6bfdc066d8e987e36df4e54685cf4d383.jpeg",
+      "dateAdded": "2026-05-04",
+      "hardcoverId": "1633712"
+    },
+    {
+      "id": "frankenstein-the-1818-text",
+      "title": "Frankenstein: The 1818 Text",
+      "authors": [
+        "Mary Shelley"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/32275247/049351bf-f6c8-477a-9555-100b7998602d.jpg",
+      "pages": 399,
+      "dateAdded": "2025-09-23",
+      "hardcoverId": "1661894"
+    },
+    {
+      "id": "angel-down",
+      "title": "Angel Down",
+      "authors": [
+        "Daniel Kraus"
+      ],
+      "status": "currently-reading",
+      "reads": [
+        {
+          "format": "print"
+        }
+      ],
+      "moods": [],
+      "tags": [],
+      "format": "print",
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/32312091/a9528582-37ba-41a3-a277-e484f0de3ed2.png",
+      "pages": 304,
+      "dateAdded": "2026-06-08",
+      "hardcoverId": "1765416"
+    },
+    {
+      "id": "heart-lamp",
+      "title": "Heart Lamp: Selected Stories",
+      "authors": [
+        "Banu Mushtaq"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/31900651/0b323d80c0255adf855f257d274489fa3c83e5d7.jpeg",
+      "pages": 224,
+      "dateAdded": "2026-05-16",
+      "hardcoverId": "1786776"
+    },
+    {
+      "id": "on-the-calculation-of-volume-book-i",
+      "title": "On the Calculation of Volume (Book I)",
+      "authors": [
+        "Solvej Balle"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/31587092/87ad151b8936a6b0c71ebeb25dd1e3a9c1aca925.jpeg",
+      "pages": 160,
+      "dateAdded": "2025-11-20",
+      "hardcoverId": "1801896"
+    },
+    {
+      "id": "war-and-peace",
+      "title": "War and Peace",
+      "authors": [
+        "Leo Tolstoy"
+      ],
+      "status": "currently-reading",
+      "reads": [
+        {
+          "format": "print"
+        }
+      ],
+      "moods": [],
+      "tags": [],
+      "format": "print",
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/external_data/272406/dee5cb845b2316580a3af2cd2a44f6b9227f7c5b.jpeg",
+      "pages": 838,
+      "dateAdded": "2026-05-16",
+      "hardcoverId": "1973931"
+    },
+    {
+      "id": "taipei-story",
+      "title": "Taipei Story",
+      "authors": [
+        "R.F. Kuang"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "cover": "https://assets.hardcover.app/edition/32506241/b08f243c-815b-4f61-9161-67e61deed8d4.jpeg",
+      "pages": 288,
+      "dateAdded": "2026-05-29",
+      "hardcoverId": "2221089"
+    },
+    {
+      "id": "backtalker-an-american-memoir",
+      "title": "Backtalker: An American Memoir",
+      "authors": [
+        "Kimberlé Crenshaw"
+      ],
+      "status": "want-to-read",
+      "reads": [],
+      "moods": [],
+      "tags": [],
+      "favorite": false,
+      "pages": 377,
+      "dateAdded": "2026-05-16",
+      "hardcoverId": "2752371"
+    }
+  ]
 }

@@ -1,6 +1,6 @@
 ---
 import type { Book } from "../schemas/book";
-import { formatDate } from "../lib/books";
+import { formatDate, readSummary } from "../lib/books";
 import CoverImage from "./CoverImage.astro";
 import StatusBadge from "./StatusBadge.astro";
 import PawRating from "./PawRating.astro";
@@ -23,6 +23,9 @@ if (book.pages) meta.push(`${book.pages}p`);
 
 const hasReadHistory = book.reads.some((r) => r.started || r.finished);
 const hasDetails = Boolean(book.review || book.notes || hasReadHistory);
+
+// Card-face reading dates.
+const dateLine = readSummary(book);
 
 // Currently-reading cards get a cat-ear notch flag.
 const isReading = book.status === "currently-reading";
@@ -52,6 +55,15 @@ function readLine(r: (typeof book.reads)[number]): string {
 		</div>
 
 		{meta.length > 0 && <p class="card__meta mono">{meta.join(" · ")}</p>}
+
+		{
+			dateLine && (
+				<p class="card__dates mono">
+					<span class="card__dates-icon" aria-hidden="true">{isReading ? "◐" : "✓"}</span>
+					{dateLine}
+				</p>
+			)
+		}
 
 		{
 			book.tags.length > 0 && (
@@ -137,6 +149,15 @@ function readLine(r: (typeof book.reads)[number]): string {
 	}
 	.card__meta {
 		margin: 0;
+	}
+	.card__dates {
+		margin: 0;
+		display: flex;
+		align-items: center;
+		gap: 0.4em;
+	}
+	.card__dates-icon {
+		color: var(--accent-alt);
 	}
 	.card__tags {
 		display: flex;

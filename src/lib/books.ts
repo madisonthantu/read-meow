@@ -40,6 +40,28 @@ export function lastStarted(book: Book): string | undefined {
 		.at(-1);
 }
 
+/** The most recent read-through (by finished, else started date). */
+export function latestRead(book: Book): Book["reads"][number] | undefined {
+	if (!book.reads.length) return undefined;
+	return [...book.reads]
+		.sort((a, b) => (a.finished ?? a.started ?? "").localeCompare(b.finished ?? b.started ?? ""))
+		.at(-1);
+}
+
+/**
+ * A short reading-date line for the card face, or null if we have no dates.
+ *   reading  → "Started Jun 20, 2026"
+ *   finished → "Mar 2 → Mar 18, 2024"  (or "Finished …" when there's no start)
+ */
+export function readSummary(book: Book): string | null {
+	const r = latestRead(book);
+	if (!r) return null;
+	if (r.started && r.finished) return `${formatDate(r.started)} → ${formatDate(r.finished)}`;
+	if (r.finished) return `Finished ${formatDate(r.finished)}`;
+	if (r.started) return `Started ${formatDate(r.started)}`;
+	return null;
+}
+
 /** Currently-reading shelf, most-recently-started first. */
 export function currentlyReading(books: Book[]): Book[] {
 	return books

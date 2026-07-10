@@ -1,98 +1,103 @@
 # 🐾 Read Meow
 
-A cozy, kawaii, dark-mode book tracker. Books are logged by hand into a single
-JSON file; the site renders them. No third-party API, no database — just a
-static Astro site deployed to GitHub Pages.
+A cozy, kawaii, dark-mode book tracker. Your reading lives in
+[Hardcover](https://hardcover.app/); Read Meow syncs it into a single JSON file
+and renders it as a static, themed public page. No database, no fragile
+scraping — just a scheduled `sync` and a static Astro site on GitHub Pages.
 
 **Live:** https://madisonthantu.github.io/read-meow/
 
 > [!WARNING]
 > **Everything in this repo is public.** `src/data/books.json` — including every
 > `review` and `notes` field — is committed to a public repo and rendered on a
-> public page. Don't write anything in a book's notes you wouldn't put on a
-> billboard. "Field notes" are a public feature, not a private journal.
+> public page. Don't write anything you wouldn't put on a billboard. (Hardcover
+> `private_notes` are **never** imported — only public reviews are.)
 
-## How to log a book
+## How it works
 
-Edit [`src/data/books.json`](src/data/books.json) and add an entry to the
-`books` array. Only five fields are required: `id`, `title`, `authors`,
-`status`, and `dateAdded`. Everything else is optional — components render
-nothing for fields you leave out.
+Hardcover is the **source of truth**. You log and rate books in Hardcover's own
+app; Read Meow mirrors your shelves.
 
-The `"$schema"` key at the top of the file gives you autocomplete and inline
-error squiggles in VS Code. If validation ever disagrees with the site, the
-site wins — run `npm run validate` to see friendly, per-book errors.
-
-### Copy-paste template
-
-```jsonc
-{
-  "id": "unique-slug-lowercase-hyphens",   // required · a-z 0-9 - only
-  "title": "Book Title",                    // required
-  "authors": ["Author Name"],               // required · at least one
-  "status": "finished",                     // required · see statuses below
-  "dateAdded": "2026-07-09",                // required · YYYY-MM-DD
-
-  "rating": 4.5,                            // 0.5–5 in half-paw steps
-  "reads": [                                // one entry per read-through
-    { "started": "2026-06-01", "finished": "2026-06-14" }
-    // a re-read is just another entry; add "format" to override per read
-  ],
-  "review": "One or two lines. Public.",
-  "notes": "Longer field notes. Also public.",
-  "moods": ["cozy", "hopeful"],
-  "tags": ["found-family", "space-opera"],  // tropes go here too
-  "format": "print",                        // print · ebook · audio
-  "favorite": true,
-  "cover": "covers/unique-slug.jpg",        // see Covers below
-  "isbn": "9780062444134",                  // ISBN-10 or ISBN-13
-  "pages": 464,
-  "series": { "name": "Series Name", "number": 1 }
-}
+```
+Hardcover shelves  ──►  npm run sync  ──►  src/data/books.json  ──►  git commit + push  ──►  GitHub Pages
 ```
 
-### Statuses
+`npm run sync` regenerates `books.json` from your shelves (want-to-read +
+currently-reading + finished). You review the diff and commit — nothing is
+pushed automatically, and the build re-validates before it can go live.
 
-`currently-reading` · `finished` · `paused` · `dnf` · `want-to-read`
+### Hardcover owns most fields; a few are curated locally
 
-A `want-to-read` entry is legitimately just the five required fields.
+The sync **overwrites** these from Hardcover every run: `title`, `authors`,
+`status`, `rating`, `reads` (dates/format), `review`, `cover`, `pages`,
+`favorite` (from Hardcover's ⭐), `dateAdded`.
 
-### Covers
+These are **local-only** and **preserved across syncs** — hand-edit them in
+`books.json` and they'll survive (matched by `hardcoverId`):
 
-Cover resolution, in order:
+| Field      | Why it's local |
+| ---------- | -------------- |
+| `moods`    | your own taxonomy, not Hardcover's |
+| `tags`     | tropes/shelves you curate |
+| `notes`    | your public "field notes" |
+| `series`   | Hardcover's community series data is too noisy to trust |
+| `favorite` | a local `true` wins even if the book isn't ⭐'d on Hardcover |
 
-1. **`cover` field** — either a full `https://…` URL, or a path to an image
-   you've dropped in `public/covers/` (e.g. `"covers/my-slug.jpg"`). Best for
-   books you care about — always reliable.
-2. **`isbn` field** — if there's no `cover`, the site tries Open Library by
-   ISBN. Zero effort, but Open Library doesn't have every cover.
-3. **Neither** — a kawaii CSS placeholder with the title. Always looks fine.
+## Setup & sync
 
-## Local development
+The sync needs a Hardcover API token (from your Hardcover account → **Settings →
+API**). Put it in a git-ignored `.env`:
+
+```bash
+echo "HARDCOVER_API_KEY=Bearer eyJ..." >> .env   # the token as Hardcover gives it
+```
+
+Then:
 
 ```bash
 nvm use            # Node 22 (see .nvmrc)
 npm install
+npm run sync       # pull Hardcover → books.json  (review the diff before committing)
 npm run dev        # http://localhost:4321/read-meow/
 ```
 
-| Command            | What it does                                              |
-| ------------------ | --------------------------------------------------------- |
-| `npm run dev`      | Dev server (base path `/read-meow/` applies in dev too)   |
-| `npm run build`    | Validates `books.json`, then builds to `dist/`            |
-| `npm run preview`  | Serve the production build locally                        |
-| `npm run validate` | Friendly per-book validation + id-uniqueness check        |
+| Command            | What it does                                                    |
+| ------------------ | -------------------------------------------------------------- |
+| `npm run sync`     | Regenerate `books.json` from Hardcover (needs `.env`)          |
+| `npm run dev`      | Dev server (base path `/read-meow/` applies in dev too)        |
+| `npm run build`    | Validates `books.json`, then builds to `dist/`                 |
+| `npm run preview`  | Serve the production build locally                             |
+| `npm run validate` | Friendly per-book validation + id-uniqueness check             |
 | `npm run schema`   | Regenerate `books.schema.json` (only after editing `src/schemas/book.ts`) |
+
+## Data model
+
+Every book validates against a Zod schema
+([`src/schemas/book.ts`](src/schemas/book.ts)) — the single source of truth from
+which `books.schema.json` is generated. The `"$schema"` key in `books.json`
+gives autocomplete + inline squiggles in VS Code. Only `id`, `title`, `authors`,
+`status`, and `dateAdded` are required; everything else renders nothing when
+absent.
+
+**Statuses:** `currently-reading` · `finished` · `paused` · `dnf` ·
+`want-to-read`. (The sync currently imports the first, second, and `finished`
+shelves; `paused`/`dnf` are supported by the model but not synced.)
+
+**Covers:** the sync stores Hardcover's cover URL in the `cover` field. If a book
+has no cover, the site tries Open Library by `isbn`, then falls back to a kawaii
+CSS placeholder. For a custom cover, set it on Hardcover (the sync overwrites the
+`cover` field).
 
 ## Deployment
 
 Pushing to `main` triggers `.github/workflows/deploy.yml`
-(`withastro/action` → GitHub Pages). The build validates `books.json` first,
-so a malformed hand-edit fails CI before it can break the live site.
+(`withastro/action` → GitHub Pages). The build validates `books.json` first, so
+a malformed entry fails CI before it can break the live site.
 
 ## Tech
 
 Astro (static output), TypeScript strict, zero client framework — just a tiny
-vanilla script for the Library filter. Data is validated at build time by a Zod
-schema ([`src/schemas/book.ts`](src/schemas/book.ts)), the single source of
-truth from which `books.schema.json` is generated.
+vanilla script for the Library filter. Data comes from Hardcover's GraphQL API
+via [`src/lib/hardcover.ts`](src/lib/hardcover.ts) and
+[`scripts/sync-hardcover.ts`](scripts/sync-hardcover.ts); JSON Schema is
+generated with Zod v4's native `toJSONSchema`.

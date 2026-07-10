@@ -44,6 +44,7 @@ export const BookSchema = z.object({
 		})
 		.optional(),
 	dateAdded: isoDate,
+	hardcoverId: z.string().optional(), // source id when synced from Hardcover; used to merge on re-sync
 });
 
 export const BooksFileSchema = z.object({
