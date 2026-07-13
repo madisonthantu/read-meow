@@ -94,6 +94,15 @@ const isReading = book.status === "currently-reading";
 		border: 1px solid var(--border);
 		border-radius: var(--radius);
 		box-shadow: var(--shadow);
+		/* Common resting floor so every card in a row lines up. The grids use
+		   align-items:start, so only the hovered card grows past this height —
+		   its row-mate stays put. Tune this if cards look too tall/short. */
+		min-height: 13rem;
+	}
+	/* Don't let the cover or body stretch into the min-height padding — keep the
+	   cover at its 2/3 proportions and let the slack sit at the card's bottom. */
+	.card > * {
+		align-self: start;
 	}
 	.card--reading {
 		border-color: color-mix(in srgb, var(--status-currently-reading) 55%, var(--border));
