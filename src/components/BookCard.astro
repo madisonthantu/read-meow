@@ -1,6 +1,6 @@
 ---
 import type { Book } from "../schemas/book";
-import { formatDate, readSummary } from "../lib/books";
+import { readSummary } from "../lib/books";
 import CoverImage from "./CoverImage.astro";
 import StatusBadge from "./StatusBadge.astro";
 import PawRating from "./PawRating.astro";
@@ -21,21 +21,13 @@ if (book.series) {
 if (book.format) meta.push(book.format);
 if (book.pages) meta.push(`${book.pages}p`);
 
-const hasReadHistory = book.reads.some((r) => r.started || r.finished);
-const hasDetails = Boolean(book.review || book.notes || hasReadHistory);
+const hasDetails = Boolean(book.review || book.notes);
 
 // Card-face reading dates.
 const dateLine = readSummary(book);
 
 // Currently-reading cards get a cat-ear notch flag.
 const isReading = book.status === "currently-reading";
-
-function readLine(r: (typeof book.reads)[number]): string {
-	const s = formatDate(r.started);
-	const f = formatDate(r.finished);
-	const range = s && f ? `${s} → ${f}` : s ? `started ${s}` : f ? `finished ${f}` : "logged";
-	return r.format ? `${range} · ${r.format}` : range;
-}
 ---
 
 <article class="card" data-status={book.status} class:list={{ "card--reading": isReading }}>
@@ -82,13 +74,6 @@ function readLine(r: (typeof book.reads)[number]): string {
 					<div class="card__notes">
 						{book.review && <p class="review">{book.review}</p>}
 						{book.notes && <p class="notes">{book.notes}</p>}
-						{hasReadHistory && (
-							<ul class="reads mono" aria-label="read history">
-								{book.reads.map((r) => (
-									<li>{readLine(r)}</li>
-								))}
-							</ul>
-						)}
 					</div>
 				</details>
 			)
@@ -201,15 +186,5 @@ function readLine(r: (typeof book.reads)[number]): string {
 		margin: 0;
 		color: var(--text-muted);
 		font-size: 0.92rem;
-	}
-	.reads {
-		margin: 0;
-		padding-left: 1.1rem;
-		display: flex;
-		flex-direction: column;
-		gap: 0.15rem;
-	}
-	.reads li {
-		color: var(--text-muted);
 	}
 </style>
