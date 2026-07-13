@@ -4,10 +4,11 @@
  *
  *   npm run sync
  *
- * Merge policy: Hardcover owns title/authors/status/rating/reads/review/series/
- * cover/pages/favorite(starred)/dateAdded. Local-only fields — moods, tags,
- * notes, and a locally-set favorite — are PRESERVED across syncs (keyed by
- * hardcoverId) so hand-curation survives. Private notes are never imported.
+ * Merge policy: Hardcover owns title/authors/status/rating/reads/review/cover/
+ * pages/favorite(starred)/dateAdded and the qualitative attributes from
+ * cached_tags — moods/genres/tags — plus description and slug.
+ * Local-only fields — notes, series, and a locally-set favorite — are PRESERVED
+ * across syncs (keyed by hardcoverId). Private notes are never imported.
  *
  * Imports statuses want-to-read + currently-reading + finished (not DNF).
  * The write is reviewed as a git diff before you commit; nothing is pushed.
@@ -45,8 +46,6 @@ try {
 	for (const b of existing.books ?? []) {
 		if (!b.hardcoverId) continue;
 		localByHardcoverId.set(b.hardcoverId, {
-			moods: b.moods?.length ? b.moods : undefined,
-			tags: b.tags?.length ? b.tags : undefined,
 			notes: b.notes,
 			favorite: b.favorite || undefined,
 			series: b.series,
@@ -118,9 +117,13 @@ for (const b of books) {
 const withCover = books.filter((b) => b.cover).length;
 const withRating = books.filter((b) => b.rating).length;
 const withDates = books.filter((b) => b.reads.some((r) => r.started || r.finished)).length;
+const withMoods = books.filter((b) => b.moods.length).length;
+const withGenres = books.filter((b) => b.genres.length).length;
+const withDesc = books.filter((b) => b.description).length;
 
 console.log(`\n😻 wrote ${books.length} books to src/data/books.json`);
 console.log(`   by status: ${JSON.stringify(byStatus)}`);
 console.log(`   covers: ${withCover} · ratings: ${withRating} · with read-dates: ${withDates}`);
+console.log(`   moods: ${withMoods} · genres: ${withGenres} · descriptions: ${withDesc}`);
 console.log(`   preserved local fields on: ${preserved} book(s)`);
 console.log(`\nReview the diff, then commit when you're happy. (Nothing pushed.)`);

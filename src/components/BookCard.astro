@@ -59,11 +59,13 @@ const isReading = book.status === "currently-reading";
 
 		{
 			book.tags.length > 0 && (
-				<ul class="card__tags" aria-label="tags">
-					{book.tags.map((t) => (
-						<li class="tag mono">#{t}</li>
-					))}
-				</ul>
+				<div class="card__tagwrap">
+					<ul class="card__tags" aria-label="tags">
+						{book.tags.map((t) => (
+							<li class="tag mono">#{t}</li>
+						))}
+					</ul>
+				</div>
 			)
 		}
 
@@ -144,21 +146,42 @@ const isReading = book.status === "currently-reading";
 	.card__dates-icon {
 		color: var(--accent-alt);
 	}
+	/* At rest the tag list is clipped to a single row so every card stays compact.
+	   Hovering (or focusing) the card grows the WHOLE card inline to reveal every
+	   tag — the grids use align-items:start so this growth never drags the
+	   row-mate taller. */
+	.card__tagwrap {
+		min-width: 0;
+	}
 	.card__tags {
 		display: flex;
 		flex-wrap: wrap;
+		align-items: flex-start; /* each chip keeps its own height — no stretch to the row's tallest */
 		gap: 0.3rem;
 		margin: 0;
 		padding: 0;
 		list-style: none;
+		max-height: 1.5rem; /* collapsed: one row */
+		overflow: hidden;
+		transition: max-height 0.3s ease;
+	}
+	.card:hover .card__tags,
+	.card:focus-within .card__tags {
+		max-height: 12rem; /* room for every tag to wrap onto additional rows */
 	}
 	.tag {
+		line-height: 1.5;
 		background: var(--surface-raised);
 		border: 1px solid var(--border);
 		border-radius: 999px;
-		padding: 0.05em 0.5em;
+		padding: 0.05em 0.55em;
 		font-size: 0.72rem;
 		color: var(--link);
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.card__tags {
+			transition: none;
+		}
 	}
 	.card__details {
 		margin-top: 0.1rem;

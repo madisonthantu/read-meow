@@ -66,6 +66,13 @@ interface RawRead {
 	finished_at: string | null;
 	edition: { reading_format_id: number | null } | null;
 }
+// One entry inside a cached_tags category array.
+interface RawTag {
+	tag?: string | null;
+	count?: number | null;
+}
+// Hardcover's cached_tags: { Tag: [...], Mood: [...], Genre: [...], "Content Warning": [...] }
+type RawCachedTags = Record<string, RawTag[]> | null;
 export interface RawUserBook {
 	status_id: number;
 	rating: number | null;
@@ -77,6 +84,8 @@ export interface RawUserBook {
 		title: string;
 		slug: string | null;
 		pages: number | null;
+		description: string | null;
+		cached_tags: RawCachedTags;
 		contributions: RawContribution[] | null;
 		book_series: RawSeries[] | null;
 		image: { url: string | null } | null;
@@ -98,6 +107,8 @@ query Library($statuses: [Int!]!, $limit: Int!) {
         title
         slug
         pages
+        description
+        cached_tags
         contributions { contribution author { name } }
         book_series { position featured series { name } }
         image { url }
@@ -153,6 +164,57 @@ function primaryAuthors(contributions: RawContribution[] | null): string[] {
 	return [...new Set(chosen)];
 }
 
+// ---- cached_tags extraction ----
+// Hardcover tags carry community vote counts. Prefer consensus (count >= min);
+// if a book has none that strong, fall back to any voted (count >= 1) so sparse
+// books still get something. Values are lowercased for a consistent vocabulary.
+function extractTags(
+	cached: RawCachedTags,
+	category: string,
+	opts: { min: number; cap: number; normalize?: (s: string) => string | null },
+): string[] {
+	const items = (cached?.[category] ?? [])
+		.map((t) => ({ name: String(t.tag ?? "").trim().toLowerCase(), count: Number(t.count ?? 0) }))
+		.filter((t) => t.name);
+	const strong = items.filter((t) => t.count >= opts.min);
+	const pool = (strong.length ? strong : items.filter((t) => t.count >= 1)).sort((a, b) => b.count - a.count);
+
+	const seen = new Set<string>();
+	const out: string[] = [];
+	for (const t of pool) {
+		const name = opts.normalize ? opts.normalize(t.name) : t.name;
+		if (!name || seen.has(name)) continue; // normalize() returning null drops the tag
+		seen.add(name);
+		out.push(name);
+		if (out.length >= opts.cap) break;
+	}
+	return out;
+}
+
+// Genre cleanup: drop too-generic buckets and collapse a few synonyms so the
+// derived questionnaire vocabulary stays tight.
+const GENRE_DROP = new Set([
+	"fiction",
+	"general",
+	"general fiction",
+	"genre fiction",
+	"literature",
+	"literature & fiction",
+	"fiction & literature",
+]);
+const GENRE_SYNONYMS: Record<string, string> = {
+	"sci-fi": "science fiction",
+	scifi: "science fiction",
+	literary: "literary fiction",
+	ya: "young adult",
+	"lgbtq+": "lgbtq",
+	lgbt: "lgbtq",
+};
+function normalizeGenre(s: string): string | null {
+	const mapped = GENRE_SYNONYMS[s] ?? s;
+	return GENRE_DROP.has(mapped) ? null : mapped;
+}
+
 function mapRead(r: RawRead): Read | null {
 	const read: Read = {};
 	if (r.started_at) read.started = r.started_at;
@@ -171,9 +233,7 @@ function today(): string {
 
 /** Local-only fields that a sync must preserve from the existing entry (Hardcover doesn't own these). */
 export interface LocalOverrides {
-	moods?: string[];
-	tags?: string[];
-	notes?: string;
+	notes?: string; // hand-written "field notes"
 	favorite?: boolean; // a locally-set favorite wins even if not starred on Hardcover
 	series?: Book["series"]; // Hardcover series data is too noisy to trust; curate locally
 }
@@ -194,14 +254,21 @@ export function userBookToBook(raw: RawUserBook, id: string, local: LocalOverrid
 	// latest read's format doubles as the book-level format for the meta line
 	const latestFormat = reads.filter((r) => r.format).at(-1)?.format;
 
+	// Qualitative attributes come from Hardcover's community-voted cached_tags.
+	const cached = b.cached_tags ?? null;
+	const moods = extractTags(cached, "Mood", { min: 2, cap: 6 });
+	const genres = extractTags(cached, "Genre", { min: 2, cap: 4, normalize: normalizeGenre });
+	const tags = extractTags(cached, "Tag", { min: 2, cap: 6 });
+
 	const book: Book = {
 		id,
 		title: b.title,
 		authors: authors.length ? authors : ["Unknown"],
 		status: STATUS_BY_ID[raw.status_id] ?? "want-to-read",
 		reads,
-		moods: local.moods ?? [],
-		tags: local.tags ?? [],
+		moods,
+		genres,
+		tags,
 		favorite: Boolean(raw.starred) || Boolean(local.favorite),
 		dateAdded: raw.date_added ?? today(),
 		hardcoverId: String(b.id),
@@ -211,11 +278,14 @@ export function userBookToBook(raw: RawUserBook, id: string, local: LocalOverrid
 	if (rating >= 0.5) book.rating = Math.min(rating, 5);
 	if (raw.review && raw.review.trim()) book.review = raw.review.trim();
 	if (local.notes) book.notes = local.notes;
+	const description = b.description?.trim();
+	if (description) book.description = description;
 	if (latestFormat) book.format = latestFormat;
 	if (b.image?.url) book.cover = b.image.url;
 	if (b.pages && b.pages > 0) book.pages = b.pages;
 	// series is curated locally (Hardcover's data is unreliable), preserved across syncs
 	if (local.series) book.series = local.series;
+	if (b.slug) book.hardcoverSlug = b.slug;
 
 	return book;
 }

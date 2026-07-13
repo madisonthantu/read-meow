@@ -29,8 +29,10 @@ export const BookSchema = z.object({
 	reads: z.array(ReadSchema).default([]),
 	review: z.string().optional(), // short public review, on card
 	notes: z.string().optional(), // "field notes" -- also public, in expanded card
-	moods: z.array(z.string()).default([]),
-	tags: z.array(z.string()).default([]), // tropes live here too
+	description: z.string().optional(), // Hardcover's book description (not shown on cards; for a future detail view)
+	moods: z.array(z.string()).default([]), // from Hardcover cached_tags (Mood)
+	genres: z.array(z.string()).default([]), // from Hardcover cached_tags (Genre)
+	tags: z.array(z.string()).default([]), // tropes; from Hardcover cached_tags (Tag)
 	format: FormatSchema.optional(),
 	favorite: z.boolean().default(false),
 	cover: z.string().optional(), // "covers/x.jpg" (public/) or full https URL
@@ -45,6 +47,7 @@ export const BookSchema = z.object({
 		.optional(),
 	dateAdded: isoDate,
 	hardcoverId: z.string().optional(), // source id when synced from Hardcover; used to merge on re-sync
+	hardcoverSlug: z.string().optional(), // Hardcover slug -> https://hardcover.app/books/<slug> (for the future detail view)
 });
 
 export const BooksFileSchema = z.object({

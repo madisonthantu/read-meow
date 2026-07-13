@@ -82,8 +82,11 @@ const counts = Object.fromEntries(
 		}
 		.group__grid {
 			display: grid;
-			grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+			/* two cards per row on desktop, collapsing to one when narrow */
+			grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr));
 			gap: 1rem;
+			/* each card sizes to its own content so hover-growth doesn't stretch its row-mate */
+			align-items: start;
 		}
 	</style>
 

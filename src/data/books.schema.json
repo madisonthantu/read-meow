@@ -73,7 +73,17 @@
           "notes": {
             "type": "string"
           },
+          "description": {
+            "type": "string"
+          },
           "moods": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "genres": {
             "default": [],
             "type": "array",
             "items": {
@@ -132,6 +142,9 @@
             "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
           },
           "hardcoverId": {
+            "type": "string"
+          },
+          "hardcoverSlug": {
             "type": "string"
           }
         },
