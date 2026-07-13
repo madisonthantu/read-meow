@@ -69,6 +69,7 @@ npm run dev        # http://localhost:4321/read-meow/
 | `npm run preview`  | Serve the production build locally                             |
 | `npm run validate` | Friendly per-book validation + id-uniqueness check             |
 | `npm run schema`   | Regenerate `books.schema.json` (only after editing `src/schemas/book.ts`) |
+| `npm test`         | Vitest — recommend filters, questionnaire validation, id checks |
 
 ## Data model
 
@@ -87,6 +88,52 @@ shelves; `paused`/`dnf` are supported by the model but not synced.)
 has no cover, the site tries Open Library by `isbn`, then falls back to a kawaii
 CSS placeholder. For a custom cover, set it on Hardcover (the sync overwrites the
 `cover` field).
+
+## Recommendations (the `/recommend` page)
+
+A little "what should I read next?" questionnaire that hands your answers to
+Claude, which picks 2–3 books **from my own shelves** and says why. The
+vocabulary (moods, genres, length buckets) is derived from the real Hardcover
+tags in `books.json`, not invented — see
+[`src/lib/recommend-options.ts`](src/lib/recommend-options.ts).
+
+**Architecture.** The site stays static on GitHub Pages; only the LLM call needs
+a server, so it lives in one Vercel serverless function
+([`api/recommend.ts`](api/recommend.ts)) that the static page calls cross-origin.
+Everything is free-tier.
+
+- **Hard filters** (deterministic, in code): candidate pool (shelf) + length.
+  Books with no page count are never dropped.
+- **Soft signal** (ranking only, in the prompt): moods, genres, pace, and an
+  optional "a book I loved" seed. A book is never excluded for lacking tags.
+- The catalog (`books.json`) is the **only** source of ids the API can return —
+  every id Claude picks is re-validated against the candidate set, duplicates
+  dropped, before anything reaches the browser.
+
+**Security.** The `ANTHROPIC_API_KEY` is read from the environment server-side
+and never shipped to the browser. The function restricts CORS to an allowlist,
+rate-limits per IP (Upstash), caps request size, validates input with Zod, and
+logs no request bodies or prompts. (Everything in this repo is public, so no
+secret ever belongs in it — `.env` is git-ignored; use `.env.example` as the
+template.)
+
+**Configure** (copy `.env.example` → `.env` for local work; set the same in the
+Vercel project dashboard):
+
+| Variable | Where | What |
+| --- | --- | --- |
+| `ANTHROPIC_API_KEY` | Vercel | Claude API key |
+| `ALLOWED_ORIGIN` | Vercel | Comma-separated browser origins allowed to call the API |
+| `UPSTASH_REDIS_REST_URL` / `_TOKEN` | Vercel | Upstash Redis for rate limiting |
+| `PUBLIC_RECOMMEND_API_URL` | GitHub repo **Variable** | Deployed function URL, baked into the site at build |
+
+Deploy the function by importing the repo into Vercel with **Framework Preset =
+Other** (no site build — only `api/` ships as functions). Then set
+`PUBLIC_RECOMMEND_API_URL` under **Settings → Secrets and variables → Actions →
+Variables** so the next Pages build wires the form to it. Until it's set, the
+form renders a "not wired up yet" notice and the submit button stays disabled.
+
+Run the function locally with `vercel dev`; run the logic tests with `npm test`.
 
 ## Deployment
 

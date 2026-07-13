@@ -12,14 +12,21 @@
     "validate": "tsx scripts/validate.ts",
     "schema": "tsx scripts/gen-schema.ts",
     "sync": "tsx scripts/sync-hardcover.ts",
+    "test": "vitest run",
     "astro": "astro"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^0.111.0",
     "@fontsource-variable/quicksand": "^5.2.10",
     "@fontsource/jetbrains-mono": "^5.2.8",
-    "astro": "^7.0.7"
+    "@upstash/ratelimit": "^2.0.8",
+    "@upstash/redis": "^1.38.0",
+    "astro": "^7.0.7",
+    "zod": "^4.4.3"
   },
   "devDependencies": {
-    "tsx": "^4.23.0"
+    "@vercel/node": "^5.8.24",
+    "tsx": "^4.23.0",
+    "vitest": "^4.1.10"
   }
 }

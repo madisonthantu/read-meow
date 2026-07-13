@@ -28,6 +28,12 @@ jobs:
         uses: withastro/action@v3
         with:
           node-version: 22
+        env:
+          # Public URL of the deployed Vercel recommend API, baked into the
+          # site at build time. Set as a repo Variable (Settings → Secrets and
+          # variables → Actions → Variables). If unset, the /recommend form
+          # shows a "not wired up yet" notice instead of calling anything.
+          PUBLIC_RECOMMEND_API_URL: ${{ vars.PUBLIC_RECOMMEND_API_URL }}
 
   deploy:
     needs: build

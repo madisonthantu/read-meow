@@ -17,6 +17,9 @@ pnpm-debug.log*
 .env
 .env.production
 
+# Vercel CLI (serverless function local link/build)
+.vercel/
+
 # macOS-specific files
 .DS_Store
 

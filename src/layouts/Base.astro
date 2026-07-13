@@ -12,6 +12,7 @@ const { title, description = "A cozy, kawaii dark-mode book tracker." } = Astro.
 const nav = [
 	{ href: withBase("/"), label: "Home" },
 	{ href: withBase("/library/"), label: "Library" },
+	{ href: withBase("/recommend/"), label: "Recommend" },
 	{ href: withBase("/about/"), label: "About" },
 ];
 // Normalize for active-link comparison (Astro.url.pathname keeps the base).
