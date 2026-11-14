@@ -31,3 +31,5 @@ pnpm-debug.log*
 
 # local StoryGraph export (personal data, not committed)
 storygraph-export.csv
+.vercel
+.env*
